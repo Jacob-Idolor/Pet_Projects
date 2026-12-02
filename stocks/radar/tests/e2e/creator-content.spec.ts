@@ -14,6 +14,7 @@ test('approved book cover and public video links render without embeds', async (
     await page.setViewportSize({ width, height: 900 });
     const image = feature.getByRole('img');
     await expect(image).toBeVisible();
+    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
     const geometry = await image.evaluate((element: HTMLImageElement) => ({
       complete: element.complete, naturalWidth: element.naturalWidth,
       naturalRatio: element.naturalWidth / element.naturalHeight,
@@ -38,6 +39,8 @@ test('creator About context precedes preserved engineering and consulting', asyn
   await page.goto('/about');
   await expect(page.locator('.about-intro')).toContainText('Books, personal reflections, gaming');
   await expect(page.getByRole('heading', { name: 'Engineering & consulting' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Why stockswatch/i })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: /What I.m reading and writing/ })).toBeVisible();
   await expect(page.locator('#profiles a[href="https://www.facebook.com/profile.php?id=61596047859545"]')).toHaveCount(1);
   await expect(page.locator('.about-story a[href="/consulting"]')).toHaveCount(1);
 });
