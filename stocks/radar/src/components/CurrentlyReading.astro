@@ -11,13 +11,21 @@ const goodreads = channels.find(({ id }) => id === 'goodreads')!;
     </header>
     <ul class="reading-list">
       {currentlyReading.map(book => (
-        <li>
-          <div class="reading-book">
-            <div><h3><cite>{book.title}</cite></h3><p class="reading-author">by {book.author}</p></div>
-            {book.tag && <span class="reading-tag">{book.tag}</span>}
+        <li class:list={[{ "has-cover": book.cover }]}>
+          {book.cover && (
+            <figure class="reading-cover">
+              <img src={book.cover.src} width={book.cover.width} height={book.cover.height} alt={`Cover of ${book.title}`} loading="lazy" decoding="async" />
+              <figcaption>{book.cover.credit}</figcaption>
+            </figure>
+          )}
+          <div class="reading-copy">
+            <div class="reading-book">
+              <div><h3><cite>{book.title}</cite></h3><p class="reading-author">by {book.author}</p></div>
+              {book.tag && <span class="reading-tag">{book.tag}</span>}
+            </div>
+            <p>{book.note}</p>
+            <a class="reading-details" href={book.officialUrl} target="_blank" rel="noopener noreferrer">About the book <span class="sr-only">{book.title} (opens in a new tab)</span></a>
           </div>
-          <p>{book.note}</p>
-          <a class="reading-details" href={book.officialUrl} target="_blank" rel="noopener noreferrer">About the book <span class="sr-only">{book.title} (opens in a new tab)</span></a>
         </li>
       ))}
     </ul>
@@ -37,8 +45,14 @@ const goodreads = channels.find(({ id }) => id === 'goodreads')!;
   .reading-list h3 { font-size: clamp(1.22rem,2.6vw,1.6rem); }
   .reading-list cite { font-style: normal; }
   .reading-list .reading-author { color: var(--muted); margin-top: 3px; }
-  .reading-list li > p { margin-top: 10px; }
+  .reading-copy > p { margin-top: 10px; }
+  .reading-copy { min-width: 0; }
+  .reading-list .has-cover { display: grid; grid-template-columns: minmax(80px, 120px) minmax(0, 1fr); gap: 12px clamp(12px, 3vw, 24px); align-items: start; }
+  .reading-cover { margin: 0; }
+  .reading-cover img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .reading-cover figcaption { margin-top: 6px; color: var(--muted); font-size: .72rem; line-height: 1.3; }
   .reading-details { display: inline-flex; align-items: center; min-height: 44px; margin-top: 3px; text-underline-offset: .22em; }
   .reading-tag { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: var(--paper); color: var(--ink); font-size: .78rem; font-weight: 650; }
   @media (max-width:760px) { .reading-shelf-panel { padding: 20px; } .reading-list li { padding: 16px; } }
+  @media (max-width:480px) { .reading-list .has-cover { grid-template-columns: 80px minmax(0, 1fr); } }
 </style>

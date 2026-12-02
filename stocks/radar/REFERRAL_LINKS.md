@@ -19,6 +19,11 @@ loyalty points from qualifying purchases. No visitor benefit or reward amount
 is promised. Recheck https://hsastore.com/terms-and-conditions.html/ before
 changing the placement to business affiliate lead generation or a discount site.
 
+WHOOP uses the owner-supplied https://join.whoop.com/EA0BF43A personal referral.
+WHOOP lists a free month for eligible referrals and membership credit for the
+referrer: https://support.whoop.com/s/article/Refer-A-Friend. Device and
+membership terms are left to WHOOP at signup. This is not a paid partnership.
+
 Facebook links on Home, Links and About use the owner-confirmed creator Page at
 https://www.facebook.com/profile.php?id=61596047859545. The personal Facebook
 profile is intentionally separate. YouTube, Instagram and TikTok lead the verified public profile
