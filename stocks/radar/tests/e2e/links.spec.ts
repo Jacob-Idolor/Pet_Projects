@@ -23,6 +23,14 @@ test('referral journey works by keyboard without JavaScript and discloses the be
   await expect(whoopLink).toHaveAttribute('href', 'https://join.whoop.com/EA0BF43A');
   await expect(whoopLink).toHaveAttribute('rel', 'sponsored noopener noreferrer');
   await expect(whoopLink).toHaveAccessibleDescription(/WHOOP membership credit/);
+  const labs = page.getByRole('article', { name: 'WHOOP Advanced Labs', exact: true });
+  await expect(labs).toContainText('free Basic Health Panel');
+  await expect(labs).toContainText('$69 off another test');
+  const labsLink = labs.getByRole('link', { name: 'View WHOOP Advanced Labs' });
+  await expect(labsLink).toHaveAttribute('href', 'https://shop.whoop.com/advanced-labs/panels?referral=DC6F86D4FC');
+  await expect(labsLink).toHaveAttribute('rel', 'sponsored noopener noreferrer');
+  await expect(labsLink).toHaveAttribute('target', '_blank');
+  await expect(labsLink).toHaveAccessibleDescription(/may receive a benefit/);
   await expect(page.locator('form, iframe, script[src]')).toHaveCount(0);
   await expect(page.locator('a[href*="snapchat"]')).toHaveCount(0);
   await context.close();

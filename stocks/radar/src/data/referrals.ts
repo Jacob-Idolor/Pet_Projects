@@ -31,4 +31,13 @@ export const referralLinks: ReferralLink[] = [
     disclosure: 'Referral disclosure: I may receive one month of WHOOP membership credit for a qualifying signup.',
     action: 'Join WHOOP',
   },
+  {
+    id: 'whoop-advanced-labs',
+    name: 'WHOOP Advanced Labs',
+    category: 'Personal referral',
+    url: 'https://shop.whoop.com/advanced-labs/panels?referral=DC6F86D4FC',
+    description: 'Eligible customers can get a free Basic Health Panel or $69 off another test through my link. Check the offer and eligibility at WHOOP before ordering.',
+    disclosure: 'Referral disclosure: I may receive a benefit if you redeem this personal referral.',
+    action: 'View WHOOP Advanced Labs',
+  },
 ];
