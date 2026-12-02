@@ -5,7 +5,7 @@ const videoSources = [
     id: 'pick-my-next-book',
     title: 'Pick My Next Book',
     topic: 'Books',
-    description: 'The Name of the Wind, The Last Wish or The Way of Kings? Watch the video and leave your pick.',
+    description: 'The Name of the Wind, The Last Wish, or The Way of Kings? Here are the three fantasy books I was choosing between.',
     publications: [
       { platform: 'Facebook', url: 'https://www.facebook.com/reel/1177645378281616', state: 'published', verified: true },
       { platform: 'Instagram', url: 'https://www.instagram.com/jakejustjacob/reel/DfgLsR5JrQt/', state: 'published', verified: true },
