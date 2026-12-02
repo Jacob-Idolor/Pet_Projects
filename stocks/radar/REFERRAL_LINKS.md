@@ -24,6 +24,11 @@ WHOOP lists a free month for eligible referrals and membership credit for the
 referrer: https://support.whoop.com/s/article/Refer-A-Friend. Device and
 membership terms are left to WHOOP at signup. This is not a paid partnership.
 
+WHOOP Advanced Labs uses a separate owner-supplied personal referral. The U.S.
+landing page showed a free Basic Health Panel or $69 off another test on
+December 2, 2026. Verify current availability at WHOOP before ordering. The
+referral link retains the owner's supplied code without adding tracking parameters.
+
 Facebook links on Home, Links and About use the owner-confirmed creator Page at
 https://www.facebook.com/profile.php?id=61596047859545. The personal Facebook
 profile is intentionally separate. YouTube, Instagram and TikTok lead the verified public profile
