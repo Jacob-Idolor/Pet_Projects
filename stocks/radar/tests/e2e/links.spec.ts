@@ -16,6 +16,13 @@ test('referral journey works by keyboard without JavaScript and discloses the be
   await expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer');
   await expect(link).toHaveAttribute('target', '_blank');
   await expect(link).toHaveAccessibleDescription(/loyalty points/);
+  const whoop = page.getByRole('article', { name: 'WHOOP', exact: true });
+  await expect(whoop).toContainText('Eligible new members can get one month free');
+  await expect(whoop).toContainText('Opens WHOOP in a new tab');
+  const whoopLink = whoop.getByRole('link', { name: 'Join WHOOP' });
+  await expect(whoopLink).toHaveAttribute('href', 'https://join.whoop.com/EA0BF43A');
+  await expect(whoopLink).toHaveAttribute('rel', 'sponsored noopener noreferrer');
+  await expect(whoopLink).toHaveAccessibleDescription(/WHOOP membership credit/);
   await expect(page.locator('form, iframe, script[src]')).toHaveCount(0);
   await expect(page.locator('a[href*="snapchat"]')).toHaveCount(0);
   await context.close();
