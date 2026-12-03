@@ -3,7 +3,7 @@
 export interface ReferralLink {
   id: string;
   name: string;
-  category: 'Personal referral' | 'Affiliate link' | 'Paid partnership';
+  category: 'Personal referral' | 'Affiliate link' | 'Paid partnership' | 'Discount offer';
   url: string;
   description: string;
   disclosure: string;
@@ -43,10 +43,10 @@ export const referralLinks: ReferralLink[] = [
   {
     id: 'brick',
     name: 'Brick',
-    category: 'Personal referral',
+    category: 'Discount offer',
     url: 'https://www.getbrick.app/Referral73520',
-    description: 'Brick is a physical device I use to block distracting apps. My personal referral offers 10% off eligible purchases. Check the discount at checkout.',
-    disclosure: 'Referral disclosure: I may receive a reward if you make a qualifying purchase through this link.',
-    action: 'Get 10% off Brick',
+    description: 'Brick is a physical device I use to block distracting apps. This link advertises 10% off eligible purchases. Check the discount at checkout.',
+    disclosure: 'This link carries a referral code. Who receives any referral credit has not been verified.',
+    action: 'Check Brick offer',
   },
 ];
