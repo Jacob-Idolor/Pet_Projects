@@ -40,4 +40,13 @@ export const referralLinks: ReferralLink[] = [
     disclosure: 'Referral disclosure: I may receive a benefit if you redeem this personal referral.',
     action: 'View WHOOP Advanced Labs',
   },
+  {
+    id: 'brick',
+    name: 'Brick',
+    category: 'Personal referral',
+    url: 'https://www.getbrick.app/Referral73520',
+    description: 'Brick is a physical device I use to block distracting apps. My personal referral offers 10% off eligible purchases. Check the discount at checkout.',
+    disclosure: 'Referral disclosure: I may receive a reward if you make a qualifying purchase through this link.',
+    action: 'Get 10% off Brick',
+  },
 ];
