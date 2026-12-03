@@ -81,3 +81,16 @@ test('Tiny Desk jump link reaches five official YouTube destinations without Jav
     await context.close();
   }
 });
+
+test('video references link to the exact items without affiliate parameters', async ({ page }) => {
+  await page.goto('/links');
+  const jump = page.getByRole('link', { name: 'From my videos', exact: true });
+  await jump.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/links#video-references$/);
+  const references = page.getByRole('region', { name: 'From my videos' });
+  await expect(references.getByRole('link', { name: /Vbewo amber glasses/ }))
+    .toHaveAttribute('href', 'https://www.amazon.com/dp/B0F9VBTGS3');
+  await expect(references.getByRole('link', { name: /Living in Survival vs. Living in Creation/ }))
+    .toHaveAttribute('href', 'https://www.youtube.com/watch?v=MtimAuhyP-M');
+});
