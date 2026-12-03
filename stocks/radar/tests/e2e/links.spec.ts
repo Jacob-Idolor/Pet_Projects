@@ -31,6 +31,14 @@ test('referral journey works by keyboard without JavaScript and discloses the be
   await expect(labsLink).toHaveAttribute('rel', 'sponsored noopener noreferrer');
   await expect(labsLink).toHaveAttribute('target', '_blank');
   await expect(labsLink).toHaveAccessibleDescription(/may receive a benefit/);
+  const brick = page.getByRole('article', { name: 'Brick', exact: true });
+  await expect(brick).toContainText('Personal referral');
+  await expect(brick).toContainText('10% off eligible purchases');
+  const brickLink = brick.getByRole('link', { name: 'Get 10% off Brick' });
+  await expect(brickLink).toHaveAttribute('href', 'https://www.getbrick.app/Referral73520');
+  await expect(brickLink).toHaveAttribute('rel', 'sponsored noopener noreferrer');
+  await expect(brickLink).toHaveAttribute('target', '_blank');
+  await expect(brickLink).toHaveAccessibleDescription(/may receive a reward/);
   await expect(page.locator('form, iframe, script[src]')).toHaveCount(0);
   await expect(page.locator('a[href*="snapchat"]')).toHaveCount(0);
   await context.close();
