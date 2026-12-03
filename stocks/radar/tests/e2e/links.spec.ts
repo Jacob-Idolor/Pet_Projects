@@ -47,3 +47,29 @@ for (const width of [320, 390, 1440]) {
     await page.screenshot({ path: `test-results/links-${width}.png`, fullPage: true });
   });
 }
+
+test('Tiny Desk jump link reaches five official YouTube destinations without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto('/links');
+    await page.getByRole('link', { name: 'Tiny Desk', exact: true }).focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/links#tiny-desk$/);
+    const picks = page.getByRole('region', { name: 'My Tiny Desk Picks' });
+    await expect(picks.getByRole('link')).toHaveCount(5);
+    for (const [artist, video] of [
+      ['Isaiah Rashad', 'kVzaq0RRYPQ'],
+      ['Usher', 'up8ODGFWgFg'],
+      ['Daniel Caesar', 'PBKa-AAy_vo'],
+      ['Mac Miller', 'QrR_gm6RqCo'],
+      ['Charlie Wilson', 'J3jUEB7qmt8'],
+    ]) {
+      const link = picks.getByRole('link', { name: new RegExp(artist) });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', 'https://www.youtube.com/watch?v=' + video);
+    }
+  } finally {
+    await context.close();
+  }
+});
