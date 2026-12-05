@@ -94,3 +94,31 @@ test('video references link to the exact items without affiliate parameters', as
   await expect(references.getByRole('link', { name: /Living in Survival vs. Living in Creation/ }))
     .toHaveAttribute('href', 'https://www.youtube.com/watch?v=MtimAuhyP-M');
 });
+
+
+test('Random Finds works without JavaScript and points to five direct destinations', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto('/links');
+    await page.getByRole('link', { name: 'Random Finds', exact: true }).focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/links#random-finds$/);
+    const finds = page.getByRole('region', { name: 'Random Finds' });
+    await expect(finds.getByRole('link')).toHaveCount(5);
+    for (const [name, href] of [
+      ['Jellykit Caption Formatter', 'https://jellykit.site/tools/caption-formatter/'],
+      ['The Daily Lineup', 'https://playdailylineup.com/'],
+      ['One in a Krillion', 'https://krillion.io/'],
+      ['OsirisAI', 'https://osirisai.live/'],
+      ['God’s Eye View', 'https://github.com/bilawalsidhu/gods-eye-view'],
+    ]) {
+      const link = finds.getByRole('link', { name: new RegExp(name) });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', href);
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+  } finally {
+    await context.close();
+  }
+});
