@@ -16,7 +16,7 @@ const reading = ['substack', 'goodreads', 'twitch', 'threads'].map(id => channel
 ---
 <Layout title="Links & referrals" description="One place for Jacob’s social profiles, writing, reading, practical guides, professional work and clearly disclosed personal referrals." active="Links">
   <div class="creator-page links-page">
-    <header class="links-intro wrap"><p class="eyebrow">The shortcuts</p><h1>One place.<br />All the good links.</h1><p class="lead">Choose what you came for. Everything has a little context, so you know where you’re going.</p><div class="inline-links jump-links" aria-label="Jump to a link category"><a href="#watch">Socials</a><a href="#reading">Read &amp; write</a><a href="#tiny-desk">Tiny Desk</a><a href="#video-references">From my videos</a><a href="#resources">Resources</a><a href="#referrals">Referrals</a><a href="#work">Work</a></div></header>
+    <header class="links-intro wrap"><p class="eyebrow">The shortcuts</p><h1>One place.<br />All the good links.</h1><p class="lead">Choose what you came for. Everything has a little context, so you know where you’re going.</p><div class="inline-links jump-links" aria-label="Jump to a link category"><a href="#watch">Socials</a><a href="#reading">Read &amp; write</a><a href="#tiny-desk">Tiny Desk</a><a href="#video-references">From my videos</a><a href="#random-finds">Random Finds</a><a href="#resources">Resources</a><a href="#referrals">Referrals</a><a href="#work">Work</a></div></header>
     <section class="hub-section wrap hub-socials" id="watch" tabindex="-1" aria-labelledby="watch-title"><h2 id="watch-title">Watch &amp; connect</h2><CoreChannels /></section>
     <section class="hub-section wrap" id="reading" tabindex="-1" aria-labelledby="reading-title"><h2 id="reading-title">Read, write &amp; hang out</h2><div class="destination-grid">{reading.map(channel => <DestinationCard name={channel.name} description={readingDescriptions[channel.id as keyof typeof readingDescriptions]} href={channel.url} />)}</div></section>
     <section class="hub-section wrap" id="tiny-desk" tabindex="-1" aria-labelledby="tiny-desk-title">
@@ -32,6 +32,17 @@ const reading = ['substack', 'goodreads', 'twitch', 'threads'].map(id => channel
       <div class="destination-grid">
         <DestinationCard name="Vbewo amber glasses" description="The amber-orange two-pack from my review. Direct Amazon product link, not an affiliate link." href="https://www.amazon.com/dp/B0F9VBTGS3" />
         <DestinationCard name="Living in Survival vs. Living in Creation" description="The After Skool video featuring Dr. Joe Dispenza that I reference in my video." href="https://www.youtube.com/watch?v=MtimAuhyP-M" />
+      </div>
+    </section>
+    <section class="hub-section wrap" id="random-finds" tabindex="-1" aria-labelledby="random-finds-title">
+      <h2 id="random-finds-title">Random Finds</h2>
+      <p class="section-intro">Sites I’m trying out, from a quick caption tool to a globe full of public weather data. These are direct links, not referrals.</p>
+      <div class="destination-grid">
+        <DestinationCard name="Jellykit Caption Formatter" description="Tidy up line breaks before you paste a caption into your post." href="https://jellykit.site/tools/caption-formatter/" />
+        <DestinationCard name="The Daily Lineup" description="Find your daily browser puzzles in one place." href="https://playdailylineup.com/" />
+        <DestinationCard name="One in a Krillion" description="Daily trivia with a twist: the less common your correct answer, the better." href="https://krillion.io/" />
+        <DestinationCard name="OsirisAI" description="Explore publicly reported earthquake activity on a globe." href="https://osirisai.live/" />
+        <DestinationCard name="God’s Eye View" description="Explore an open-source globe and see how it displays public weather data." href="https://github.com/bilawalsidhu/gods-eye-view" />
       </div>
     </section>
     <section class="hub-section wrap" id="resources" tabindex="-1" aria-labelledby="resources-title"><h2 id="resources-title">Useful resources</h2><div class="destination-grid destination-grid-three"><DestinationCard name="Practical guides" description="Technology, systems & automation" href="/guides" /><DestinationCard name="References & inspiration" description="Books, podcasts & original sources" href="/references" /><DestinationCard name="Toolkit" description="The tools behind this project" href="/resources" /><DestinationCard name="Referrals & partnerships" description="Clear terms and disclosures" href="#referrals" /></div></section>
