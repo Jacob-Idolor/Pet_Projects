@@ -10,13 +10,14 @@ import stillLife from '../assets/creator-still-life.png';
 import { channels } from '../data/profiles';
 const substack = channels.find(channel => channel.id === 'substack')!;
 const goodreads = channels.find(channel => channel.id === 'goodreads')!;
+const threads = channels.find(channel => channel.id === 'threads')!;
 const twitch = channels.find(channel => channel.id === 'twitch')!;
 ---
-<Layout title="Jacob" description="Stories, small discoveries and real life. Connect with Jacob on Facebook, Instagram, YouTube and TikTok, or explore writing, books, gaming and useful links.">
+<Layout title="Jacob" description="Stories, small discoveries and real life. Connect with Jacob on Facebook, Instagram, YouTube, TikTok and Threads, or explore writing, books, gaming and useful links.">
   <div class="creator-page">
     <section class="creator-hero wrap" aria-labelledby="welcome-title">
       <div class="welcome-copy"><p class="eyebrow">Stories • Small discoveries • Real life</p><h1 id="welcome-title">A little curiosity.<br />A lot of real life.</h1><p class="lead">Hi, I’m Jacob. This is my space for stories, things I’m learning, and the interests that keep life interesting.</p><a class="button" href="#stories">Find your next story <span aria-hidden="true">↓</span></a><p class="small">Books, personal reflections, gaming, and what comes next.</p>
-        <div class="early-socials" aria-label="Social shortcuts"><a href="/links#watch">Watch &amp; connect</a><a href="/links#referrals">Referrals</a><a href="/links">All my links</a></div>
+        <div class="early-socials" aria-label="Social shortcuts"><a href={threads.url} target="_blank" rel="noopener noreferrer">Find me on Threads<span class="sr-only"> (opens in a new tab)</span></a><a href="/links#watch">Watch &amp; connect</a><a href="/links#referrals">Referrals</a><a href="/links">All my links</a></div>
       </div>
       <Image class="creator-image" src={stillLife} alt="" width={1052} height={880} widths={[342, 526, 1052]} sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1200px) 43vw, 526px" format="webp" quality={80} loading="eager" fetchpriority="high" />
     </section>
