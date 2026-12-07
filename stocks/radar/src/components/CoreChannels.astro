@@ -1,10 +1,14 @@
 ---
 import DestinationCard from './DestinationCard.astro';
 import { channels, facebookPage } from '../data/profiles';
-const descriptions = { youtube: 'Videos & longer stories', instagram: 'Everyday moments', tiktok: 'Short clips & discoveries' };
-const core = channels.filter(channel => ['youtube', 'instagram', 'tiktok'].includes(channel.id));
+const descriptions = { youtube: 'Videos & longer stories', instagram: 'Everyday moments', tiktok: 'Short clips & discoveries', threads: 'Reading updates & conversation' };
+const core = channels.filter(channel => ['youtube', 'instagram', 'tiktok', 'threads'].includes(channel.id));
 ---
 <div class="destination-grid core-channels">
   {core.map(channel => <DestinationCard name={channel.name} description={descriptions[channel.id as keyof typeof descriptions]} href={channel.url} />)}
   <DestinationCard name={facebookPage.name} description="Posts & conversation" href={facebookPage.url} />
 </div>
+
+<style>
+  @media (min-width: 1101px) { .core-channels { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+</style>

@@ -22,6 +22,14 @@ test('public-video destinations reject profiles, credentials, tracking and unexp
   ]) assert.equal(isPublicVideoUrl(url), false, url);
 });
 
+test('Threads accepts verified creator post links only, not profiles or other accounts', () => {
+  const post = 'https://www.threads.com/@jakejustjacob/post/DgqQp-VD5_Yl41qeEbBMsq9SjVCUcmVFFB3LYA0';
+  assert.equal(isPublicVideoUrl(post), true);
+  assert.equal(isPublicVideoUrl('https://www.threads.com/@jakejustjacob'), false);
+  assert.equal(isPublicVideoUrl(post.replace('@jakejustjacob', '@someoneelse')), false);
+  assert.equal(isPublicVideoUrl(post + '?tracking=1'), false);
+});
+
 test('a video retains only independently verified published platform destinations', () => {
   const video = fixture('published', true);
   video.publications.push({ platform: 'Facebook', url: 'https://www.facebook.com/reel/123456', state: 'prepared', verified: false });
@@ -32,7 +40,7 @@ test('the approved book vote uses its confirmed public reel and all four public 
   assert.ok(featuredBookVote);
   assert.equal(featuredBookVote.publications[0].url, 'https://www.facebook.com/reel/1177645378281616');
   assert.deepEqual(featuredBookVote.publications.map(item => item.platform).sort(), ['Facebook', 'Instagram', 'TikTok', 'YouTube']);
-  assert.equal(publishedVideos.length, 4);
+  assert.equal(publishedVideos.length, 5);
 });
 
 test('the featured cover remains the approved local Pick My Next Book artwork', () => {

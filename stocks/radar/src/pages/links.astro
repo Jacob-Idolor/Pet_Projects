@@ -11,8 +11,8 @@ const tinyDeskPicks = [
   { name: 'Mac Miller', video: 'QrR_gm6RqCo' },
   { name: 'Charlie Wilson', video: 'J3jUEB7qmt8' },
 ];
-const readingDescriptions = { substack: 'Personal writing · Jsol’s Space', goodreads: 'Books & reviews', twitch: 'Live streams · jakecuzzi', threads: 'More conversation' };
-const reading = ['substack', 'goodreads', 'twitch', 'threads'].map(id => channels.find(channel => channel.id === id)!);
+const readingDescriptions = { substack: 'Personal writing · Jsol’s Space', goodreads: 'Books & reviews', twitch: 'Live streams · jakecuzzi' };
+const reading = ['substack', 'goodreads', 'twitch'].map(id => channels.find(channel => channel.id === id)!);
 ---
 <Layout title="Links & referrals" description="One place for Jacob’s social profiles, writing, reading, practical guides, professional work and clearly disclosed personal referrals." active="Links">
   <div class="creator-page links-page">
