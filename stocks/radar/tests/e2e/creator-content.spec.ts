@@ -7,10 +7,7 @@ test('approved book cover and public video links render without embeds', async (
   await expect(feature.getByRole('img')).toHaveAttribute('alt', /Pick My Next Book cover/);
   await expect(feature.getByRole('link', { name: 'Watch the vote video' })).toHaveAttribute('href', 'https://www.facebook.com/reel/1177645378281616');
   await expect(feature.getByRole('link')).toHaveCount(4);
-  await expect(page.locator('#recent-videos article')).toHaveCount(4);
-  const readingUpdate = page.locator('#recent-videos article').first().getByRole('link', { name: /The Way of Kings: Reading Update/ });
-  await expect(readingUpdate).toHaveAttribute('href', 'https://www.threads.com/@jakejustjacob/post/DgqQp-VD5_Yl41qeEbBMsq9SjVCUcmVFFB3LYA0');
-  await expect(readingUpdate).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(page.locator('#recent-videos article')).toHaveCount(3);
   await expect(page.locator('iframe, form, script[src]')).toHaveCount(0);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://stockswatch.cc/social/j-sol-share.png');
   for (const width of [390, 1440]) {

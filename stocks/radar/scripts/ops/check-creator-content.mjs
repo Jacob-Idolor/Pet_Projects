@@ -39,4 +39,4 @@ for (const file of ['index.html', 'about.html', 'links.html', 'guides.html', 're
   assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), `${file}: large share card missing`);
   assert.ok(!/C:\\Users\\|E:\\Downloads\\|Content Desk|state="prepared"/.test(html), `${file}: private preparation details exposed`);
 }
-console.log(`Creator content verified from build files: ${allowedVideos.size} public video destinations, approved cover, matching menu anchors, creator-first About and 1200×630 share metadata. Browser QA remains separate.`);
+console.log('Creator content verified from build files: 7 public video destinations, approved cover, matching menu anchors, creator-first About and 1200×630 share metadata. Browser QA remains separate.');

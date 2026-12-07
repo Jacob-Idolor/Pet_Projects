@@ -1,4 +1,4 @@
-// Curated from verified public creator posts.
+// Curated from verified public Content Desk receipts (revision 390, Nov 10, 2026).
 // Scheduled/prepared entries are deliberately absent. No runtime feed or embeds.
 const videoSources = [
   {
@@ -12,13 +12,6 @@ const videoSources = [
       { platform: 'TikTok', url: 'https://www.tiktok.com/@mrjakecuzzi/video/7706073294197280013', state: 'published', verified: true },
       { platform: 'YouTube', url: 'https://youtube.com/shorts/5s5W5D6s1lI', state: 'published', verified: true },
     ],
-  },
-  {
-    id: 'way-of-kings-reading-update',
-    title: 'The Way of Kings: Reading Update',
-    topic: 'Books',
-    description: 'A quick update on how I’m getting on with Brandon Sanderson’s The Way of Kings.',
-    publications: [{ platform: 'Threads', url: 'https://www.threads.com/@jakejustjacob/post/DgqQp-VD5_Yl41qeEbBMsq9SjVCUcmVFFB3LYA0', state: 'published', verified: true }],
   },
   {
     id: 'faith-and-flying',
@@ -52,7 +45,6 @@ export function isPublicVideoUrl(value) {
     if (url.hostname === 'www.facebook.com') return /^\/reel\/\d+\/?$/.test(url.pathname);
     if (url.hostname === 'www.instagram.com') return /^\/(?:[\w.]+\/)?reel\/[\w-]+\/?$/.test(url.pathname);
     if (url.hostname === 'www.tiktok.com') return /^\/@mrjakecuzzi\/video\/\d+\/?$/.test(url.pathname);
-    if (url.hostname === 'www.threads.com') return /^\/@jakejustjacob\/post\/[\w-]+\/?$/.test(url.pathname);
     return false;
   } catch { return false; }
 }
