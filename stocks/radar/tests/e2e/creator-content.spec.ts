@@ -45,6 +45,24 @@ test('Threads is prominent and has only one profile card on Links', async ({ pag
   await expect(threads).toHaveAttribute('href', profile);
 });
 
+test('the X profile is a plain external link on Home and Links', async ({ page }) => {
+  const profile = 'https://x.com/ItsJSol';
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const quickLink = page.getByRole('link', { name: /Find me on X/ });
+    await expect(quickLink).toBeVisible();
+    await expect(quickLink).toHaveAttribute('href', profile);
+    await expect(quickLink).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(page.locator(`#watch a[href="${profile}"]`)).toHaveCount(1);
+  }
+  await page.goto('/links#watch');
+  const card = page.locator(`#watch a[href="${profile}"]`);
+  await expect(card).toHaveCount(1);
+  await expect(card).toBeVisible();
+  await expect(card).toHaveAttribute('rel', 'noopener noreferrer');
+});
+
 test('shared responsive navigation preserves Stories and Watch anchors', async ({ page }) => {
   await page.goto('/');
   for (const [label, href] of [['Stories', '/#stories'], ['Watch', '/#recent-videos']]) {
