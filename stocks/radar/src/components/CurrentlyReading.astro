@@ -6,7 +6,7 @@ const goodreads = channels.find(({ id }) => id === 'goodreads')!;
 <section class="reading-shelf wrap" id="currently-reading" tabindex="-1" aria-labelledby="currently-reading-title">
   <div class="reading-shelf-panel">
     <header class="reading-shelf-header">
-      <div><p class="eyebrow">From my bookshelf</p><h2 id="currently-reading-title">Currently reading</h2></div>
+      <div><p class="eyebrow">From my bookshelf</p><h2 id="currently-reading-title">Reading &amp; listening</h2></div>
       <a href={goodreads.url} target="_blank" rel="noopener noreferrer">More books on Goodreads <span class="sr-only">(opens in a new tab)</span></a>
     </header>
     <ul class="reading-list">
@@ -19,6 +19,7 @@ const goodreads = channels.find(({ id }) => id === 'goodreads')!;
             </figure>
           )}
           <div class="reading-copy">
+            <p class="eyebrow reading-mode">{book.activity}</p>
             <div class="reading-book">
               <div><h3><cite>{book.title}</cite></h3><p class="reading-author">by {book.author}</p></div>
               {book.tag && <span class="reading-tag">{book.tag}</span>}
@@ -47,6 +48,7 @@ const goodreads = channels.find(({ id }) => id === 'goodreads')!;
   .reading-list .reading-author { color: var(--muted); margin-top: 3px; }
   .reading-copy > p { margin-top: 10px; }
   .reading-copy { min-width: 0; }
+  .reading-list .reading-mode { margin: 0 0 6px; }
   .reading-list .has-cover { display: grid; grid-template-columns: minmax(80px, 120px) minmax(0, 1fr); gap: 12px clamp(12px, 3vw, 24px); align-items: start; }
   .reading-cover { margin: 0; }
   .reading-cover img { display: block; width: 100%; height: auto; border-radius: 6px; }

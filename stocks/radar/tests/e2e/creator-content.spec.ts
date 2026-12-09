@@ -3,10 +3,15 @@ import { test, expect } from '@playwright/test';
 
 test('approved book cover and public video links render without embeds', async ({ page }) => {
   await page.goto('/');
-  const feature = page.getByRole('region', { name: 'Pick My Next Book', exact: true });
-  await expect(feature.getByRole('img')).toHaveAttribute('alt', /Pick My Next Book cover/);
-  await expect(feature.getByRole('link', { name: 'Watch the vote video' })).toHaveAttribute('href', 'https://www.facebook.com/reel/1177645378281616');
-  await expect(feature.getByRole('link')).toHaveCount(4);
+  const feature = page.getByRole('region', { name: 'The Way of Kings: Page 295 Update', exact: true });
+  await expect(feature.getByRole('img')).toHaveAttribute('alt', /The Way of Kings: Page 295 reading update cover/);
+  await expect(feature.getByRole('link', { name: 'Watch the reading update' })).toHaveAttribute('href', 'https://www.youtube.com/shorts/wye6T4tjHm0');
+  await expect(feature.getByRole('link')).toHaveCount(1);
+  const earlier = feature.getByText('Earlier: Pick My Next Book');
+  await earlier.click();
+  await expect(feature.getByRole('link', { name: /Facebook/ })).toHaveAttribute('href', 'https://www.facebook.com/reel/1177645378281616');
+  await expect(feature.getByRole('link')).toHaveCount(5);
+  await earlier.click();
   await expect(page.locator('#recent-videos article')).toHaveCount(3);
   await expect(page.locator('iframe, form, script[src]')).toHaveCount(0);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://stockswatch.cc/social/j-sol-share.png');
@@ -22,7 +27,7 @@ test('approved book cover and public video links render without embeds', async (
     }));
     expect(geometry.complete && geometry.naturalWidth > 0).toBe(true);
     expect(Math.abs(geometry.naturalRatio - geometry.renderedRatio)).toBeLessThan(0.005);
-    await feature.screenshot({ path: `test-results/book-vote-chrome-${width}.png` });
+    await feature.screenshot({ path: `test-results/reading-shelf-chrome-${width}.png` });
   }
   await page.goto('/social/j-sol-share.png');
   await page.screenshot({ path: 'test-results/share-image-chrome.png' });
