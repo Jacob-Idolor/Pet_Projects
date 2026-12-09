@@ -2,6 +2,13 @@
 // Scheduled/prepared entries are deliberately absent. No runtime feed or embeds.
 const videoSources = [
   {
+    id: 'way-of-kings-page-295',
+    title: 'The Way of Kings: Page 295 Update',
+    topic: 'Books',
+    description: 'A spoiler-free check-in on the book you picked: the details that reward close reading and the worldbuilding that keeps me turning pages.',
+    publications: [{ platform: 'YouTube', url: 'https://www.youtube.com/shorts/wye6T4tjHm0', state: 'published', verified: true }],
+  },
+  {
     id: 'pick-my-next-book',
     title: 'Pick My Next Book',
     topic: 'Books',
@@ -61,4 +68,5 @@ export function selectPublishedVideos(sources) {
 
 export const publishedVideos = selectPublishedVideos(videoSources);
 export const featuredBookVote = publishedVideos.find(video => video.id === 'pick-my-next-book');
-export const recentVideos = publishedVideos.filter(video => video.id !== 'pick-my-next-book');
+export const featuredReadingUpdate = publishedVideos.find(video => video.id === 'way-of-kings-page-295');
+export const recentVideos = publishedVideos.filter(video => video.id !== featuredBookVote?.id && video.id !== featuredReadingUpdate?.id);

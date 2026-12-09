@@ -20,7 +20,7 @@ for (const className of ['primary-navigation']) {
   assert.ok(nav, `${className} missing`);
   assert.ok(nav.includes('href="/#stories"') && nav.includes('href="/#recent-videos"'), 'Stories and Watch anchors must exist in the shared responsive navigation');
 }
-const cover = [...home.matchAll(/<img\b[^>]*>/g)].map(match => match[0]).find(tag => tag.includes('Pick My Next Book cover:'));
+const cover = [...home.matchAll(/<img\b[^>]*>/g)].map(match => match[0]).find(tag => tag.includes('The Way of Kings: Page 295 reading update cover.'));
 assert.ok(cover, 'Approved cover missing');
 const coverSrc = cover.match(/\bsrc="([^"]+)"/)?.[1];
 assert.ok(coverSrc && existsSync(resolve(dist, `.${coverSrc}`)), 'Optimized local cover asset missing');
@@ -39,4 +39,4 @@ for (const file of ['index.html', 'about.html', 'links.html', 'guides.html', 're
   assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), `${file}: large share card missing`);
   assert.ok(!/C:\\Users\\|E:\\Downloads\\|Content Desk|state="prepared"/.test(html), `${file}: private preparation details exposed`);
 }
-console.log('Creator content verified from build files: 7 public video destinations, approved cover, matching menu anchors, creator-first About and 1200×630 share metadata. Browser QA remains separate.');
+console.log('Creator content verified from build files: verified public video destinations, approved cover, matching menu anchors, creator-first About and 1200×630 share metadata. Browser QA remains separate.');
