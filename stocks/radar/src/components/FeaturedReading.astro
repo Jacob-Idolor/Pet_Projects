@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import cover from '../assets/way-of-kings-page-295-cover.png';
+import { channels } from '../data/profiles';
+import { featuredReadingUpdate as video } from '../data/videos.mjs';
+
+if (!video?.reading) throw new Error('The homepage needs a verified, published reading update.');
+const { book, page } = video.reading;
+const threads = channels.find(channel => channel.id === 'threads')!;
+---
+<section class="reading-feature wrap" id="book-vote" tabindex="-1" aria-label={video.title}>
+  <div class="intro">
+    <p class="eyebrow">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true">
+        <path d="M12 6Q8 3 2 4.5v14Q8 17 12 20q4-3 10-1.5v-14Q16 3 12 6v14"/>
+      </svg>
+      Reading log <span aria-hidden="true">•</span> Audience pick
+    </p>
+    <h1>You picked the book. <em>I’m {page} pages in.</em></h1>
+    <p class="summary">Here’s what keeps me turning the pages of <cite>{book}</cite>. No spoilers.</p>
+  </div>
+  <a class="film" href={video.publications[0].url} target="_blank" rel="noopener noreferrer"
+     aria-label={`Watch my reading update on YouTube — ${video.title} (opens in a new tab)`}>
+    <Image src={cover} alt={`${book}: Page ${page} reading update cover.`}
+      width={720} widths={[360, 540, 720, 900, 1080]}
+      sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1280px) 45vw, 560px"
+      format="webp" quality={84} loading="eager" fetchpriority="high" />
+    <span class="watch-label">
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path d="M4 2q0-1 1-.5l12 7.7q1 .8 0 1.6L5 18.5Q4 19 4 18Z"/>
+      </svg>
+      Watch my reading update
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 16 16 4M5 4h11v11"/>
+      </svg>
+    </span>
+  </a>
+  <a class="follow" href={threads.url} target="_blank" rel="noopener noreferrer">
+    Follow along on Threads <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+  </a>
+</section>
+<style>
+  .reading-feature {
+    display: grid;
+    grid-template-columns: 1.03fr 1fr;
+    gap: 14px clamp(32px, 5vw, 76px);
+    padding-block: clamp(40px, 5.25vw, 80px);
+  }
+  .intro { align-self: end; container-type: inline-size; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 9px; color: var(--leaf);
+    font-size: clamp(.6875rem, 1vw, .8125rem); letter-spacing: .09em; margin-bottom: 1.25rem;
+  }
+  h1 {
+    font: 400 clamp(2rem, 11.5cqi, 4.6rem)/1.06 Georgia, 'Times New Roman', serif;
+    letter-spacing: -.044em; margin-bottom: 1.2rem;
+  }
+  h1 em { display: block; color: var(--leaf); }
+  .summary {
+    max-width: 40ch; font-size: clamp(1rem, 1.5vw, 1.25rem);
+    color: var(--muted); margin: 0; text-wrap: balance;
+  }
+  cite { display: inline-block; font-weight: 600; font-synthesis: style; }
+  .film {
+    grid-area: 1 / 2 / 3; align-self: center; overflow: hidden; border-radius: 18px;
+    background: var(--ink); color: var(--paper); text-decoration: none;
+  }
+  /* Frame Jacob and the book just below the lettering on the portrait cover. */
+  .film img { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; object-position: center 57%; }
+  .watch-label {
+    display: flex; align-items: center; gap: 10px; min-height: 56px;
+    padding: 14px 20px; font-size: 1.0625rem; font-weight: 700;
+  }
+  .watch-label svg:last-child { margin-left: auto; }
+  .film:hover { background: var(--accent); }
+  .follow {
+    display: flex; align-items: center; gap: 6px; place-self: start; min-height: 44px;
+    font-size: .9375rem; font-weight: 600; text-decoration-color: var(--leaf);
+  }
+  @media (min-width: 761px) and (max-width: 900px) {
+    .watch-label { padding-inline: 14px; font-size: .9375rem; gap: 8px; }
+  }
+  @media (max-width: 760px) {
+    .reading-feature { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 26px 10px; }
+    .eyebrow { margin-bottom: 13px; }
+    h1 { margin-bottom: 12px; font-size: clamp(1.75rem, 11.35cqi, 3.5rem); }
+    .summary { margin-bottom: 18px; font-size: 1rem; }
+    .film { grid-area: auto; border-radius: 14px; }
+    .watch-label { min-height: 50px; padding: 12px 16px; gap: 8px; font-size: .9375rem; }
+    .follow { margin-top: 4px; justify-self: center; font-size: .875rem; }
+  }
+  @media (max-width: 360px) {
+    .watch-label { padding-inline: 12px; font-size: .875rem; }
+  }
+</style>

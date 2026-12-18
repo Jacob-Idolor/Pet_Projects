@@ -10,7 +10,7 @@ on October 5, 2026. There are no new services, accounts, databases or payments.
 
 ## Active pages
 
-- `/`: creator introduction, decorative editorial hero, topic cards linking to Substack/Goodreads/Twitch, core-channel shortcuts and a route to the grouped links hub. Guides and consulting remain accessible through the footer and hub.
+- `/` opens with the latest featured reading update, followed by two curated links, the reading shelf and earlier poll, videos, topic cards, references and social channels. Guides and consulting remain accessible through the footer and hub.
 - `/guides`: the complete three-guide library.
 - `/guides/[slug]`: static articles from `src/data/guides.ts`.
 - `/links`: personal referrals with adjacent benefit disclosures, and a shared home for future labeled affiliate links and paid partnerships. Inventory: `src/data/referrals.ts`. No tracking, forms or embeds.
@@ -97,7 +97,7 @@ embed a signup form, synchronize accounts or publish content.
 
 The approved Figma home and links concept is implemented in Astro. Home topic cards lead to the owner-confirmed Substack, Goodreads and Twitch URLs; no empty topic pages or invented posts are created. `/links` groups the core channels, reading/writing, resources, personal referrals and professional work. Upwork and Guru have separate links. Facebook links to the owner-confirmed creator Page at `https://www.facebook.com/profile.php?id=61596047859545`; the personal Facebook profile is intentionally separate. Snapchat is omitted. Footer and mobile navigation retain guides, toolkit, consulting and `/about#profiles` access. The HSA referral benefit stays beside its link; privacy and toolkit copy explain the separation.
 
-Source hero: Figma node 2:30, AI-generated editorial still life, used decoratively with empty alt text and Astro responsive WebP variants. Font licenses are retained in `public/fonts`. No security-header changes, tracking or embedded channels were added.
+The original still life from Figma node 2:30 has been retired from the homepage. Font licenses are retained in `public/fonts`. No security-header changes, tracking or embedded channels were added.
 
 The `/about#profiles` section renders the same `facebookPage` destination used by Home and Links, via the shared DestinationCard, before the preserved seven other channel cards.
 
@@ -118,3 +118,18 @@ preserves guides, toolkit, consulting, privacy and /about#profiles.
 
 ## Reference shelf (November 12, 2026)
 /references collects 19 source-verified books plus the official Huberman Lab / Robert Greene episode. src/data/references.ts holds publisher links. PodcastReference uses a locally hosted credited YouTube thumbnail; no iframe, remote asset loads, tracking or personal draft videos. The page is intentionally a growing collection, not a complete posting history.
+
+## Homepage reading feature (December 18, 2026)
+
+`FeaturedReading.astro` keeps the existing `#book-vote` address. The local portrait
+cover and watch label form one link to the verified Short. Astro generates WebP
+sizes and CSS frames the cover at 2:1. The earlier poll lives under
+`#currently-reading` in a native disclosure. The homepage uses a compact header,
+Georgia with system serif fallbacks, DM Sans and an automatic dark palette
+scoped to `.creator-home`. The Stories and Watch anchors still work without scripts.
+
+To rotate the feature, update the book, page, verified video and featured ID in
+`src/data/videos.mjs` together with the cover import in `FeaturedReading.astro`.
+Check the crop at phone and desktop widths. Update the cover and title checks
+in the creator and distribution scripts and the related tests for the new selection.
+The two links under More from Jacob are curated in `src/pages/index.astro`.

@@ -8,7 +8,7 @@ const checker = fileURLToPath(new URL("../scripts/ops/check-personal-live.mjs", 
 const pages = {
   "/references": "References &amp; inspiration",
   "/links": "One place.",
-  "/": "A little curiosity.",
+  "/": "More from Jacob",
   "/guides": "Before you automate",
   "/resources": "A small toolkit.",
   "/consulting": "Monitoring &amp; Alert Health Check",

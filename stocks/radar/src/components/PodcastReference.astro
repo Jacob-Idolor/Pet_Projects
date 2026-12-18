@@ -19,10 +19,11 @@ const episodeUrl = 'https://www.youtube.com/watch?v=y-fRFiTrrg4';
       <p><a href="https://www.hubermanlab.com/episode/access-the-sublime-and-live-your-best-life-robert-greene" target="_blank" rel="noopener noreferrer">Official show notes &amp; timestamps<span class="sr-only"> (opens in a new tab)</span></a></p>
     </div>
   </article>
+  <slot />
 </section>
 <style>
   .episode-reference { padding-block: 40px 56px; scroll-margin-top: 24px; }
-  .episode-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 28px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: #fff; margin-top: 24px; }
+  .episode-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 28px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); margin-top: 24px; }
   .earlier-reference { border-inline-start: 1px solid var(--line); padding-inline-start: 28px; }
   .episode-copy { min-width: 0; }
   .episode-copy h3 { font-size: clamp(18px, 2.5vw, 24px); line-height: 1.2; }

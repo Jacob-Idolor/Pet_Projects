@@ -15,7 +15,8 @@ const requiredFiles = [
 ];
 const contentChecks = [
   ["links.html", /HSA Store loyalty points/],
-  ["index.html", /A little curiosity/],
+  ["index.html", /You picked the book\./],
+  ["index.html", /More from Jacob/],
   ["index.html", /The Way of Kings: Page 295 Update/],
   ["guides.html", /Before you automate/],
   ["about.html", /J Sol/],

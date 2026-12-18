@@ -105,7 +105,7 @@ test('new reader journey works without JavaScript', async ({ browser, baseURL })
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText("A little curiosity.");
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('You picked the book.');
   await page.locator('footer').getByRole('link', { name: 'Practical guides', exact: true }).click();
   await expect(page.locator('article.card')).toHaveCount(3);
   await page.getByRole('heading', { name: 'Before you automate, make the task smaller.' }).getByRole('link').click();

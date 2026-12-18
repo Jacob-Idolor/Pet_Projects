@@ -1,9 +1,11 @@
 // Curated from verified public Content Desk receipts (revision 390, Nov 10, 2026).
 // Scheduled/prepared entries are deliberately absent. No runtime feed or embeds.
+const readingUpdate = { book: 'The Way of Kings', page: 295 };
 const videoSources = [
   {
     id: 'way-of-kings-page-295',
-    title: 'The Way of Kings: Page 295 Update',
+    title: `${readingUpdate.book}: Page ${readingUpdate.page} Update`,
+    reading: readingUpdate,
     topic: 'Books',
     description: 'A spoiler-free check-in on the book you picked: the details that reward close reading and the worldbuilding that keeps me turning pages.',
     publications: [{ platform: 'YouTube', url: 'https://www.youtube.com/shorts/wye6T4tjHm0', state: 'published', verified: true }],
