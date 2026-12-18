@@ -11,6 +11,7 @@ interface Props {
 const { title, description, active, noindex = false, article } = Astro.props;
 // Pages redirects file-format HTML URLs to these extensionless reader routes.
 const canonicalPath = Astro.url.pathname === '/index.html' ? '/' : Astro.url.pathname.replace(/\.html$/, '');
+const isHome = canonicalPath === '/';
 const canonical = new URL(canonicalPath, Astro.site);
 const authorUrl = new URL('/about', Astro.site);
 const navigation = [['Stories', '/#stories'], ['Watch', '/#recent-videos'], ['Links', '/links'], ['About', '/about']];
@@ -31,7 +32,7 @@ const articleData = article && !noindex ? {
 const articleJson = articleData && JSON.stringify(articleData).replace(/</g, '\\u003c');
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={[{ 'creator-home': isHome }]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -60,13 +61,15 @@ const articleJson = articleData && JSON.stringify(articleData).replace(/</g, '\\
       <meta property="article:author" content={authorUrl} />
       <script type="application/ld+json" set:html={articleJson} />
     </>}
+    {isHome && <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13241f" />}
     <meta name="theme-color" content="#f5f2e9" />
+    {isHome && <meta name="color-scheme" content="light dark" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="header wrap">
-      <a class="brand" href="/" aria-label="J Sol / Jacob home">j. / Jacob</a>
+      <a class="brand" href="/" aria-label="J Sol / Jacob home">{isHome ? <>J Sol <span>/ Jacob</span></> : 'j. / Jacob'}</a>
       <nav class="primary-navigation" aria-label="Primary">{navigation.map(([label, href]) => <a href={href} aria-current={active === label ? 'page' : undefined}>{label}</a>)}</nav>
     </header>
     <main id="main" tabindex="-1"><slot /></main>

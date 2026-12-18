@@ -22,6 +22,21 @@ for (const width of [320, 390, 768, 1024, 1440]) {
   }
 }
 
+for (const width of [390, 1280]) {
+  test(`homepage links and text in dark mode at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 720 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const watch = page.getByRole('link', { name: /^Watch my reading update/ });
+    await expect(watch).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('link', { name: 'My Tiny Desk picks' })).toHaveAttribute('href', '/links#tiny-desk');
+    const result = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+    expect(result.violations).toEqual([]);
+    await page.screenshot({ path: `test-results/home-dark-${width}.png` });
+  });
+}
+
 test('visible mobile navigation works by keyboard without scripts', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 844 } });
   const page = await context.newPage();
@@ -49,10 +64,8 @@ test('approved topic and work destinations are real confirmed links', async ({ p
   for (const href of ['https://idolorthoughts.substack.com/', 'https://www.goodreads.com/user/show/109460896-jacob', 'https://www.twitch.tv/jakecuzzi']) {
     await expect(page.locator(`.topic-card[href="${href}"]`)).toBeVisible();
   }
-  const image = page.locator('.creator-image');
-  await expect(image).toHaveAttribute('alt', '');
-  expect(await image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
-  await expect(image).toHaveAttribute('src', /\/_astro\/.+\.webp/);
+  await expect(page.getByRole('heading', { name: 'More from Jacob' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Why I scaled back StocksWatch/ })).toHaveAttribute('href', '/guides/starting-smaller');
   await expect(page.locator('.creator-page')).not.toContainText('Monitoring & Alert Health Check');
   await page.goto('/links');
   await expect(page.locator('#work').getByRole('link', { name: 'Upwork', exact: false })).toHaveAttribute('href', 'https://www.upwork.com/freelancers/~01970b1d2f8e96b33f');

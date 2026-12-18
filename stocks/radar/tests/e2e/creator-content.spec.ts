@@ -1,34 +1,46 @@
 // Prepared for coordinated Chrome QA; do not launch while another task owns Chrome.
 import { test, expect } from '@playwright/test';
 
-test('approved book cover and public video links render without embeds', async ({ page }) => {
+for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1280, 720], [1440, 900]]) {
+  test(`the reading update image and watch action fit the first screen at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const feature = page.getByRole('region', { name: 'The Way of Kings: Page 295 Update', exact: true });
+    const heading = feature.getByRole('heading', { level: 1 });
+    await expect(heading).toContainText('You picked the book.');
+    await expect(heading).toContainText('I’m 295 pages in.');
+    const watch = feature.getByRole('link', { name: /^Watch my reading update/ });
+    await expect(watch).toHaveAttribute('href', 'https://www.youtube.com/shorts/wye6T4tjHm0');
+    await expect(watch).toHaveAttribute('target', '_blank');
+    await expect(watch).toHaveAttribute('rel', 'noopener noreferrer');
+    const image = watch.getByRole('img', { name: /The Way of Kings: Page 295 reading update cover/ });
+    await expect(image).toHaveAttribute('src', /\/_astro\/.+\.webp/);
+    await expect(image).toHaveAttribute('loading', 'eager');
+    await expect(image).toHaveAttribute('fetchpriority', 'high');
+    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+    await expect(image).toHaveCSS('object-fit', 'cover');
+    expect(await image.evaluate(el => el.clientWidth > el.clientHeight)).toBe(true);
+    await expect(image).toBeInViewport({ ratio: 1 });
+    await expect(watch).toBeInViewport({ ratio: 1 });
+    await page.screenshot({ path: `test-results/home-first-screen-${width}.png` });
+    await feature.screenshot({ path: `test-results/reading-shelf-chrome-${width}.png` });
+  });
+}
+
+test('earlier book vote and public video links render without embeds', async ({ page }) => {
   await page.goto('/');
-  const feature = page.getByRole('region', { name: 'The Way of Kings: Page 295 Update', exact: true });
-  await expect(feature.getByRole('img')).toHaveAttribute('alt', /The Way of Kings: Page 295 reading update cover/);
-  await expect(feature.getByRole('link', { name: 'Watch the reading update' })).toHaveAttribute('href', 'https://www.youtube.com/shorts/wye6T4tjHm0');
-  await expect(feature.getByRole('link')).toHaveCount(1);
-  const earlier = feature.getByText('Earlier: Pick My Next Book');
+  const vote = page.locator('details').filter({ hasText: 'Earlier: Pick My Next Book' });
+  const earlier = vote.locator('summary');
+  await expect(vote.getByRole('link')).toHaveCount(0);
   await earlier.click();
-  await expect(feature.getByRole('link', { name: /Facebook/ })).toHaveAttribute('href', 'https://www.facebook.com/reel/1177645378281616');
-  await expect(feature.getByRole('link')).toHaveCount(5);
+  await expect(vote.getByRole('link', { name: /Facebook/ })).toHaveAttribute('href', 'https://www.facebook.com/reel/1177645378281616');
+  await expect(vote.getByRole('link')).toHaveCount(4);
   await earlier.click();
+  await expect(vote.getByRole('link')).toHaveCount(0);
   await expect(page.locator('#recent-videos article')).toHaveCount(3);
   await expect(page.locator('iframe, form, script[src]')).toHaveCount(0);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://stockswatch.cc/social/j-sol-share.png');
-  for (const width of [390, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    const image = feature.getByRole('img');
-    await expect(image).toBeVisible();
-    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
-    const geometry = await image.evaluate((element: HTMLImageElement) => ({
-      complete: element.complete, naturalWidth: element.naturalWidth,
-      naturalRatio: element.naturalWidth / element.naturalHeight,
-      renderedRatio: element.getBoundingClientRect().width / element.getBoundingClientRect().height,
-    }));
-    expect(geometry.complete && geometry.naturalWidth > 0).toBe(true);
-    expect(Math.abs(geometry.naturalRatio - geometry.renderedRatio)).toBeLessThan(0.005);
-    await feature.screenshot({ path: `test-results/reading-shelf-chrome-${width}.png` });
-  }
   await page.goto('/social/j-sol-share.png');
   await page.screenshot({ path: 'test-results/share-image-chrome.png' });
 });
@@ -38,7 +50,7 @@ test('Threads is prominent and has only one profile card on Links', async ({ pag
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    const quickLink = page.getByRole('link', { name: /Find me on Threads/ });
+    const quickLink = page.locator('#book-vote').getByRole('link', { name: /Follow along on Threads/ });
     await expect(quickLink).toBeVisible();
     await expect(quickLink).toHaveAttribute('href', profile);
     await expect(quickLink).toHaveAttribute('rel', 'noopener noreferrer');
@@ -55,11 +67,10 @@ test('the X profile is a plain external link on Home and Links', async ({ page }
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    const quickLink = page.getByRole('link', { name: /Find me on X/ });
-    await expect(quickLink).toBeVisible();
-    await expect(quickLink).toHaveAttribute('href', profile);
-    await expect(quickLink).toHaveAttribute('rel', 'noopener noreferrer');
-    await expect(page.locator(`#watch a[href="${profile}"]`)).toHaveCount(1);
+    const homeCard = page.locator(`#watch a[href="${profile}"]`);
+    await expect(homeCard).toBeVisible();
+    await expect(homeCard).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(page.locator(`a[href="${profile}"]`)).toHaveCount(1);
   }
   await page.goto('/links#watch');
   const card = page.locator(`#watch a[href="${profile}"]`);
