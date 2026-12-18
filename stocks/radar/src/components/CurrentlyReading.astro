@@ -8,7 +8,7 @@ const goodreads = channels.find(({ id }) => id === 'goodreads')!;
   <div class="reading-shelf-panel">
     <header class="reading-shelf-header">
       <h2 id="currently-reading-title">Reading &amp; listening</h2>
-      <a href={goodreads.url} target="_blank" rel="noopener noreferrer">More books on Goodreads <span class="sr-only">(opens in a new tab)</span></a>
+      <a href="/reading">Reading journal &amp; bookshelf <span aria-hidden="true">→</span></a>
     </header>
     <ul class="reading-list">
       {currentlyReading.map(book => (
@@ -31,29 +31,33 @@ const goodreads = channels.find(({ id }) => id === 'goodreads')!;
         </li>
       ))}
     </ul>
-    {previousVote && (
-      <details class="previous-vote">
-        <summary>Earlier: {previousVote.title}</summary>
-        <ul>
-          {previousVote.publications.map(publication => (
-            <li><a href={publication.url} target="_blank" rel="noopener noreferrer">
-              {publication.platform} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
-            </a></li>
-          ))}
-        </ul>
-      </details>
-    )}
+    <div class="shelf-links">
+      {previousVote && (
+        <details class="previous-vote">
+          <summary>Earlier: {previousVote.title}</summary>
+          <ul>
+            {previousVote.publications.map(publication => (
+              <li><a href={publication.url} target="_blank" rel="noopener noreferrer">
+                {publication.platform} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+              </a></li>
+            ))}
+          </ul>
+        </details>
+      )}
+      <a href={goodreads.url} target="_blank" rel="noopener noreferrer">More books on Goodreads <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+    </div>
   </div>
 </section>
 <style>
   .reading-shelf { padding-block: clamp(32px,4vw,56px) 0; scroll-margin-top: 12px; }
-  .previous-vote { margin-top: 10px; font-size: .9375rem; font-weight: 600; color: var(--leaf); }
+  .shelf-links { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 0 1rem; margin-top: 10px; font-size: .9375rem; font-weight: 600; color: var(--leaf); }
+  .shelf-links > a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
   .previous-vote summary { padding-block: 12px; min-height: 44px; cursor: pointer; width: fit-content; }
   .previous-vote ul { display: flex; flex-wrap: wrap; gap: 0 24px; padding: 0; margin: 0; list-style: none; }
   .previous-vote a { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; }
   .reading-shelf-header { display: flex; align-items: end; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 20px; }
   .reading-shelf-header h2 { margin: 0; }
-  .reading-shelf-header a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .22em; font-weight: 650; }
+  .reading-shelf-header a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-underline-offset: .22em; font-weight: 650; }
   .reading-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,380px),1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
   .reading-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; min-width: 0; }
   .reading-book { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }

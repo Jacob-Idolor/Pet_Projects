@@ -1,0 +1,186 @@
+---
+import { channels } from '../data/profiles';
+import { shelf } from '../data/reading-journal';
+import BookJacket from './BookJacket.astro';
+
+const goodreads = channels.find(channel => channel.id === 'goodreads')!;
+const filters = [
+  { id: 'all', name: 'All', count: shelf.length },
+  { id: 'current', name: 'Current', count: shelf.filter(item => item.activity).length },
+  ...['Fantasy', 'Science fiction', 'Reflection', 'LitRPG'].map(name => ({
+    id: name.toLowerCase().split(' ')[0],
+    name,
+    count: shelf.filter(item => item.category === name).length,
+  })),
+];
+---
+<section id="bookshelf" class="shelf" tabindex="-1" aria-labelledby="shelf-title">
+  <header>
+    <h2 id="shelf-title">My bookshelf</h2>
+    <fieldset class="view">
+      <legend class="sr-only">Bookshelf layout</legend>
+      <label title="Grid view">
+        <input type="radio" name="layout" value="grid" class="sr-only" checked />
+        <span class="sr-only">Grid view</span>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="1" y="1" width="6" height="6" rx="1"/><rect x="11" y="1" width="6" height="6" rx="1"/>
+          <rect x="1" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/>
+        </svg>
+      </label>
+      <label title="List view">
+        <input type="radio" name="layout" value="list" class="sr-only" />
+        <span class="sr-only">List view</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">
+          <path d="M2 4h1m4 0h11M2 10h1m4 0h11M2 16h1m4 0h11"/>
+        </svg>
+      </label>
+    </fieldset>
+  </header>
+  <p class="intro">My current reads and the books behind my videos and essays. Pick a cover for notes and links.</p>
+  <fieldset class="filters">
+    <legend class="sr-only">Filter books</legend>
+    {filters.map(filter => (
+      <label>
+        <input class="sr-only" type="radio" name="filter" value={filter.id} checked={filter.id === 'all'} />
+        {filter.name} <span>{filter.count}</span>
+      </label>
+    ))}
+  </fieldset>
+  <ul class="books" role="list">
+    {shelf.map((item, index) => (
+      <li data-genre={item.category} data-activity={item.activity}>
+        <button class="book" type="button" popovertarget={'book-' + index} aria-haspopup="dialog">
+          <span class="cover"><BookJacket title={item.title} author={item.author}/></span>
+          <span class="caption">
+            <strong>{item.title}</strong>
+            <span>{item.author}</span>
+          </span>
+          <span class="genre">{item.category}</span>
+          {item.activity && <span class="activity">{item.activity}</span>}
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="book-details" id={'book-' + index} popover="auto" role="dialog" aria-labelledby={'title-' + index}>
+          <button class="close" type="button" popovertarget={'book-' + index} popovertargetaction="hide" aria-label="Close" autofocus>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 3l14 14M3 17 17 3"/>
+            </svg>
+          </button>
+          <div class="detail-jacket"><BookJacket title={item.title} author={item.author} /></div>
+          <div class="detail-copy">
+            <p class="category">{item.category}{item.activity && ' · ' + item.activity}</p>
+            <h3 id={'title-' + index}>{item.title}</h3>
+            <p class="byline">{item.author}</p>
+            <p>{item.context}</p>
+            <div class="sources">
+              <a href={item.url} target="_blank" rel="noopener noreferrer">
+                About the book <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              {item.video && (
+                <a href={item.video.href} target="_blank" rel="noopener noreferrer">
+                  {item.video.text} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div class="more">
+    <a href={goodreads.url} target="_blank" rel="noopener noreferrer">More books on Goodreads <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+    <a href="#bookshelf">Back to filters <span aria-hidden="true">↑</span></a>
+  </div>
+</section>
+
+<style>
+  .shelf { margin-top: clamp(32px, 4vw, 60px); padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 8px; }
+  header, .more { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .shelf .intro { margin-top: 6px; color: var(--muted); }
+  .view { gap: 3px; }
+  .view label { min-width: 44px; border-radius: 10px; }
+  .view label:has(:checked) { background: var(--sage); box-shadow: inset 0 0 0 1px var(--line); }
+  .shelf .filters { margin-block: 19px 28px; gap: 8px; flex-wrap: wrap; }
+  .filters label { border: 1px solid var(--line); border-radius: 999px; padding: 0 16px; }
+  .filters label span { color: var(--leaf); font-size: .84em; font-variant-numeric: tabular-nums; }
+  .filters label:has(:checked) { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .filters label:has(:checked) span { color: inherit; }
+  .shelf:has([value="current"]:checked) li:not([data-activity]),
+  .shelf:has([value="fantasy"]:checked) li:not([data-genre="Fantasy"]),
+  .shelf:has([value="science"]:checked) li:not([data-genre="Science fiction"]),
+  .shelf:has([value="reflection"]:checked) li:not([data-genre="Reflection"]),
+  .shelf:has([value="litrpg"]:checked) li:not([data-genre="LitRPG"]) { display: none; }
+  .books { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 38px clamp(20px, 3vw, 42px); margin: 0; padding: 0; list-style: none; }
+  .books li { line-height: 1.4; }
+  .book { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0; border: none; background: none; border-radius: 6px; }
+  .cover { width: 84%; display: block; }
+  .caption { margin-top: 16px; }
+  .caption strong { display: block; text-wrap: balance; font-size: 1rem; letter-spacing: -.015em; }
+  .caption > span, .genre { display: block; font-size: .875rem; color: var(--muted); }
+  .caption > span { margin-top: 3px; }
+  .activity { display: inline-flex; align-items: center; gap: 5px; font-size: .8125rem; color: var(--leaf); margin-top: 6px; font-weight: 600; }
+  .activity::before { content: ''; width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
+  .arrow, .genre { display: none; }
+  .book:is(:hover,:focus-visible) strong { text-decoration: underline; text-underline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cover { transition: transform 160ms ease; }
+    .book:is(:hover,:focus-visible) .cover { transform: translateY(-4px); }
+  }
+  .shelf:has([value="list"]:checked) {
+    .books { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    li { border-top: 1px solid var(--line); }
+    .book { display: grid; grid-template-columns: 54px 1fr 22% 18% auto; padding: 14px 0; gap: 16px; text-align: left; }
+    .cover { width: 100%; }
+    .caption, .activity { margin: 0; }
+    .genre { display: block; }
+    .arrow { display: block; grid-column: -2; font-size: 1.4rem; }
+  }
+  .book-details {
+    position: fixed; inset: 0; margin: auto; width: min(650px, 92vw); max-height: 90dvh;
+    border: 1px solid var(--line); border-radius: 20px; padding: 48px 36px;
+    background: var(--paper); color: var(--ink); box-shadow: 0 14px 56px #07130e38;
+    grid-template-columns: 34% 1fr; align-items: center; gap: 36px; overflow: auto;
+  }
+  .book-details:popover-open { display: grid; }
+  .book-details::backdrop { background: #071913b3; }
+  .close { position: absolute; top: 9px; right: 9px; display: grid; place-items: center; width: 44px; height: 44px; border: none; background: none; border-radius: 50%; }
+  .close:hover { background: var(--sage); }
+  .detail-copy .category { color: var(--leaf); font-size: .8125rem; font-weight: 700; margin-bottom: 9px; }
+  .detail-copy h3 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+  .detail-copy .byline { margin: 6px 0 16px; color: var(--muted); }
+  .sources { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 12px; }
+  .shelf a { display: inline-flex; align-items: center; min-height: 44px; gap: 5px; color: var(--leaf); font-size: .9375rem; }
+  .more { flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 20px; margin-top: 40px; }
+  @media (max-width: 1000px) {
+    .books { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 810px) {
+    .shelf .filters { gap: 6px; }
+    .filters label { padding: 0 12px; font-size: .85rem; }
+  }
+  @media (max-width: 760px) {
+    .books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .shelf { padding-top: 22px; }
+    .shelf .intro { font-size: .93rem; }
+    .books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+    .cover { width: 92%; }
+    .caption strong { font-size: .9375rem; }
+    .shelf:has([value="list"]:checked) {
+      .book { grid-template-columns: 50px 1fr auto; gap: 0 14px; }
+      .genre { display: none; }
+      .activity { grid-area: 2 / 2; }
+      .arrow, .cover { grid-row: 1 / 3; }
+    }
+    .book-details { grid-template-columns: minmax(0, 1fr); padding: 28px 24px; gap: 20px; }
+    .detail-jacket { width: 110px; justify-self: center; }
+  }
+  @media (max-width: 389px) {
+    .filters label { padding: 0 9px; }
+  }
+  @media (max-width: 369px) {
+    .shelf h2 { font-size: 1.7rem; }
+    .shelf .filters { display: grid; grid-template-columns: 1.52fr 1.09fr 1fr; }
+    .filters label { padding: 0 3px; gap: 3px; font-size: .76rem; text-align: center; }
+  }
+</style>

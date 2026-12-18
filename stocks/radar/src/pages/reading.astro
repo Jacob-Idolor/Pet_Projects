@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/PersonalLayout.astro';
+import CurrentBooks from '../components/CurrentBooks.astro';
+import Bookshelf from '../components/Bookshelf.astro';
+import { entries, shelf } from '../data/reading-journal';
+import '../styles/home.css';
+import '../styles/reading.css';
+
+const dateFormat = new Intl.DateTimeFormat('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
+---
+<Layout title="Reading journal" description="Follow Jacob’s spoiler-free updates on The Way of Kings, see what’s in his headphones and explore his illustrated bookshelf." active="Books">
+  <div class="journal wrap">
+    <header class="journal-heading">
+      <h1>Reading <em>journal</em></h1>
+      <a href="#bookshelf">Browse {shelf.length} books <span aria-hidden="true">↓</span></a>
+    </header>
+    <div class="latest">
+      <CurrentBooks />
+      <section class="entries" aria-labelledby="entries-heading">
+        <h2 id="entries-heading">Journal entries</h2>
+        {entries.map((entry, index) => (
+          <details name="journal" open={index === 0}>
+            <summary>
+              <time datetime={entry.date}>{dateFormat.format(new Date(entry.date))}</time>
+              <strong>{entry.title}</strong>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <path d="m4 7 6 6 6-6"/>
+              </svg>
+            </summary>
+            <div class="entry-note" id={'entry-' + entry.date}>
+              <p>{entry.note}</p>
+              {entry.link && (
+                <a href={entry.link.href} target="_blank" rel="noopener noreferrer">
+                  {entry.link.text} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
+            </div>
+          </details>
+        ))}
+      </section>
+    </div>
+    <Bookshelf />
+  </div>
+</Layout>

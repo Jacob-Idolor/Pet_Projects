@@ -11,6 +11,7 @@ on October 5, 2026. There are no new services, accounts, databases or payments.
 ## Active pages
 
 - `/` opens with the latest featured reading update, followed by two curated links, the reading shelf and earlier poll, videos, topic cards, references and social channels. Guides and consulting remain accessible through the footer and hub.
+- `/reading` collects Jacob's journal, current reading and listening, and a filterable bookshelf. The Books link in the primary navigation opens this page.
 - `/guides`: the complete three-guide library.
 - `/guides/[slug]`: static articles from `src/data/guides.ts`.
 - `/links`: personal referrals with adjacent benefit disclosures, and a shared home for future labeled affiliate links and paid partnerships. Inventory: `src/data/referrals.ts`. No tracking, forms or embeds.
@@ -34,7 +35,7 @@ disabled for reduced-motion preferences. No remote fonts or image assets are use
 - Retired research/product URLs: noindex retirement notices with a link to guides.
 
 `PersonalLayout.astro`, `personal.css` and `creator.css` provide the active shell and responsive
-styles. No client JavaScript is required. The mobile menu uses the native HTML popover API with keyboard focus, Escape and light dismissal; a visible Close control is provided. Fonts and the optimized hero image are hosted locally, with no third-party asset requests.
+styles. No client JavaScript is required. Primary links are visible on mobile. Fonts and the optimized hero image are hosted locally, with no third-party asset requests.
 Canonicals, sitemap entries and internal links use extensionless routes, matching
 Cloudflare Pages' direct 200 responses; the physical build still contains .html files.
 Each guide owns its date-only publication/modification values using the owner's
@@ -51,8 +52,8 @@ but are not imported by active pages. Archived pages and tests are preserved in
 removes retired market data, health/settings feeds, downloads and advertising
 metadata from the distribution. It performs no live market-data requests.
 `verify:dist` checks active routes and excludes retired/private artifacts;
-`security:dist` scans for credentials. `freshness:live` now checks all ten reader-facing pages, valid build metadata
-and the expected revision, plus the exact public robots and ten-route sitemap endpoints, not market-data freshness. It rejects missing pages,
+`security:dist` scans for credentials. `freshness:live` checks all twelve reader-facing pages, valid build metadata
+and the expected revision, plus the exact public robots and sitemap endpoints. It rejects missing pages,
 homepage fallbacks, malformed metadata and a different deployed revision. This is only suitable after
 this redesign is deployed. The underlying checker is `check-personal-live.mjs`.
 Its SEO helper uses strict namespace-aware XML parsing for complete `urlset > url > loc`
@@ -133,3 +134,22 @@ To rotate the feature, update the book, page, verified video and featured ID in
 Check the crop at phone and desktop widths. Update the cover and title checks
 in the creator and distribution scripts and the related tests for the new selection.
 The two links under More from Jacob are curated in `src/pages/index.astro`.
+
+## Reading journal and bookshelf
+
+The journal is public and curated by Jacob. The reader controls change the current view
+without saving visitor activity. The site uses native radio groups, disclosures and
+book detail popovers. The grid, list and filters share one collection of buttons.
+
+For a new update, keep the previous video in `src/data/videos.mjs` and add the new
+verified clip. Add a dated entry to `src/data/reading-journal.ts` using the date the
+update appears on the site. A historical entry keeps its own video ID while current
+progress follows the featured video. Update the edition and publisher link when
+the book changes. The percentage uses the labeled reference edition.
+
+Change the reading and listening pair in `src/data/currently-reading.ts`.
+The bookshelf combines these titles with `src/data/references.ts` and removes
+duplicates by title. Keep a reference entry for any past selection that should
+stay on the shelf. Add custom artwork to `BookJacket.astro` as needed. New titles
+get a default binding. Update the browser checks in `tests/e2e/reading-journal.spec.ts`
+when the journal or inventory changes.

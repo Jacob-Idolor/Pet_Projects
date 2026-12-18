@@ -25,6 +25,7 @@ Sitemap: ${site}/sitemap.xml
 `;
 
 const sitemapPages = [
+  { path: "/reading", changefreq: "weekly", priority: "0.9" },
   { path: "/references", changefreq: "monthly", priority: "0.7" },
   { path: "/links", changefreq: "monthly", priority: "0.8" },
   { path: "/", changefreq: "monthly", priority: "1.0" },
