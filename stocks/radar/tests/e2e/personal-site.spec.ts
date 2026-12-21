@@ -114,7 +114,8 @@ test('new reader journey works without JavaScript', async ({ browser, baseURL })
   await context.close();
 });
 
-for (const path of ['/', '/links', '/guides', '/resources', '/consulting', '/about', '/privacy', '/guides/before-you-automate', '/guides/ai-output-you-can-check', '/guides/starting-smaller']) {
+const readerPaths = ['/', '/reading', '/references', '/links', '/guides', '/resources', '/consulting', '/about', '/privacy', '/guides/before-you-automate', '/guides/ai-output-you-can-check', '/guides/starting-smaller'];
+for (const path of readerPaths) {
   test(`mobile accessibility and metadata: ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);
@@ -148,9 +149,8 @@ test('retired routes explain the change and private/data files are absent', asyn
 });
 
 test('all internal page links resolve and no third-party scripts are loaded', async ({ page, request }) => {
-  const paths = ['/', '/links', '/guides', '/resources', '/consulting', '/about', '/privacy', '/guides/before-you-automate', '/guides/ai-output-you-can-check', '/guides/starting-smaller'];
   const links = new Set<string>();
-  for (const path of paths) {
+  for (const path of readerPaths) {
     await page.goto(path);
     await expect(page.locator('script[src], form')).toHaveCount(0);
     for (const href of await page.locator('a[href^="/"]').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')!))) links.add(href);
@@ -191,8 +191,7 @@ test('sitemap URLs are direct 200 pages with matching canonicals', async ({ page
   const sitemap = await request.get('/sitemap.xml', { maxRedirects: 0 });
   expect(sitemap.status()).toBe(200);
   const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  expect(urls).toHaveLength(11);
-  expect(new Set(urls).size).toBe(11);
+  expect(urls.sort()).toEqual(readerPaths.map(path => 'https://stockswatch.cc' + path).sort());
   for (const url of urls) {
     const parsed = new URL(url);
     expect(parsed.origin).toBe('https://stockswatch.cc');

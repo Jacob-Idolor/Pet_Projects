@@ -1,0 +1,18 @@
+---
+import type { BookCover } from '../data/book-covers';
+
+interface Props { cover?: BookCover }
+const { cover } = Astro.props;
+---
+{/* The adjacent title and author already identify the book. */}
+{cover ? (
+  <img src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" />
+) : <span class="unavailable">Cover unavailable</span>}
+<style>
+  img {
+    display: block; max-width: 100%; max-height: 100%; width: auto; height: auto;
+    border-radius: 3px;
+    box-shadow: 0 1px 2px #17160d4d, 1px 5px 10px -4px #17160d59;
+  }
+  .unavailable { align-self: center; color: var(--muted); font-size: .875rem; }
+</style>

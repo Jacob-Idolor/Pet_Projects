@@ -14,6 +14,7 @@ const allowedVideos = new Set(publishedVideos.flatMap(video => video.publication
 const renderedVideos = new Set(hrefs(home).filter(isPublicVideoUrl));
 assert.deepEqual(renderedVideos, allowedVideos, 'Only the verified published video destinations should render');
 assert.ok(home.includes('id="book-vote"') && home.includes('id="recent-videos"'));
+assert.ok(hrefs(home).some(href => href.split('#')[0] === '/reading'), 'Homepage must link to the reading journal');
 
 for (const className of ['primary-navigation']) {
   const nav = [...home.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/g)].map(match => match[0]).find(html => html.includes(className));
@@ -33,7 +34,7 @@ assert.equal(image.readUInt32BE(16), 1200);
 assert.equal(image.readUInt32BE(20), 630);
 const site = process.env.STOCKS_RADAR_SITE || 'https://stockswatch.cc';
 const expectedShare = new URL('/social/j-sol-share.png', site).href;
-for (const file of ['index.html', 'about.html', 'links.html', 'guides.html', 'resources.html', 'consulting.html', 'privacy.html', 'guides/before-you-automate.html', 'guides/ai-output-you-can-check.html', 'guides/starting-smaller.html']) {
+for (const file of ['index.html', 'reading.html', 'about.html', 'links.html', 'guides.html', 'resources.html', 'consulting.html', 'privacy.html', 'guides/before-you-automate.html', 'guides/ai-output-you-can-check.html', 'guides/starting-smaller.html']) {
   const html = readFileSync(resolve(dist, file), 'utf8');
   assert.ok(html.includes(`property="og:image" content="${expectedShare}"`), `${file}: OG image missing`);
   assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), `${file}: large share card missing`);

@@ -1,4 +1,4 @@
-/* The reading feature and its compact masthead belong to the homepage only. */
+/* Shared by the homepage and reading journal. */
 .creator-home {
   --leaf: #376249;
   --muted: #404c44;
@@ -51,12 +51,19 @@
   .creator-home .topic-card { gap: 12px; padding: 20px; }
   .creator-home .topic-card h3 { font-size: 1.5rem; }
 }
-@media (max-width: 440px) {
+@media (max-width: 480px) {
   .creator-home { --gutter: 5.8vw; }
+  .creator-home .brand { font-size: 17px; }
+  .creator-home .primary-navigation { gap: 2px; }
   .creator-home .primary-navigation a { font-size: 13px; padding-inline: 3px; }
 }
-@media (max-width: 365px) {
+@media (max-width: 389px) {
+  .creator-home .brand { font-size: 20px; }
   .creator-home .brand > span { display: none; }
+}
+@media (max-width: 350px) {
+  .creator-home .primary-navigation { gap: 0; }
+  .creator-home .primary-navigation a { font-size: .75rem; padding-inline: 2px; min-width: 40px; }
 }
 @media (prefers-color-scheme: dark) {
   .creator-home {

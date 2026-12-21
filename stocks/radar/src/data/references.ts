@@ -75,7 +75,7 @@ export const books = [
     "author": "Douglas Adams",
     "category": "Science fiction",
     "context": "Referenced in the conversation about adaptations.",
-    "url": "https://www.penguinrandomhouse.com/series/HGG/hitchhikers-guide-to-the-galaxy/"
+    "url": "https://www.penguinrandomhouse.com/books/670/the-hitchhikers-guide-to-the-galaxy-the-illustrated-edition-by-douglas-adams/paperback/"
   },
   {
     "title": "Twilight",
