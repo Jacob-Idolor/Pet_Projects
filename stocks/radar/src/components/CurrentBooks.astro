@@ -1,5 +1,4 @@
 ---
-import BookJacket from './BookJacket.astro';
 import { reading, listening, edition, updateUrl } from '../data/reading-journal';
 const pages = edition.pages.toLocaleString('en-US');
 ---
@@ -42,12 +41,12 @@ const pages = edition.pages.toLocaleString('en-US');
     <div class:list={['selection', item.activity.toLowerCase()]}>
       <figure>
         <div class="volume">
-          {item.cover ? (
+          {item.cover && (
             <img src={item.cover.src} width={item.cover.width} height={item.cover.height}
-              alt={'Cover of ' + item.title} loading="eager" fetchpriority="high" />
-          ) : <BookJacket title={item.title} author={item.author} />}
+              alt={'Cover of ' + item.title} loading="eager" fetchpriority={item.activity === 'Reading' ? 'high' : 'auto'} />
+          )}
         </div>
-        {item.cover && <figcaption>{item.cover.credit}</figcaption>}
+        {item.cover && item.coverCredit && <figcaption>{item.coverCredit}</figcaption>}
       </figure>
       <div class="info">
         <h2>{item.title}</h2>

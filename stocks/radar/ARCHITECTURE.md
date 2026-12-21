@@ -150,6 +150,12 @@ the book changes. The percentage uses the labeled reference edition.
 Change the reading and listening pair in `src/data/currently-reading.ts`.
 The bookshelf combines these titles with `src/data/references.ts` and removes
 duplicates by title. Keep a reference entry for any past selection that should
-stay on the shelf. Add custom artwork to `BookJacket.astro` as needed. New titles
-get a default binding. Update the browser checks in `tests/e2e/reading-journal.spec.ts`
+stay on the shelf.
+
+Use the publisher's front cover for the edition linked from the shelf. Keep the
+full image proportions, export a small WebP under `public/images/books/`, and
+record the exact title, ISBN and dimensions in `src/data/book-covers.ts`.
+The grid, list, book details and featured books share the same local images.
+The detail view shows the cover edition's ISBN. A missing thumbnail leaves
+the book's title and links available. Update `tests/e2e/reading-journal.spec.ts`
 when the journal or inventory changes.

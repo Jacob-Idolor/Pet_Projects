@@ -50,7 +50,7 @@ const filters = [
     {shelf.map((item, index) => (
       <li data-genre={item.category} data-activity={item.activity}>
         <button class="book" type="button" popovertarget={'book-' + index} aria-haspopup="dialog">
-          <span class="cover"><BookJacket title={item.title} author={item.author}/></span>
+          <span class="cover"><BookJacket cover={item.cover} /></span>
           <span class="caption">
             <strong>{item.title}</strong>
             <span>{item.author}</span>
@@ -65,7 +65,10 @@ const filters = [
               <path d="M3 3l14 14M3 17 17 3"/>
             </svg>
           </button>
-          <div class="detail-jacket"><BookJacket title={item.title} author={item.author} /></div>
+          <figure class="detail-jacket">
+            <BookJacket cover={item.cover} />
+            {item.cover && <figcaption>ISBN {item.cover.isbn}</figcaption>}
+          </figure>
           <div class="detail-copy">
             <p class="category">{item.category}{item.activity && ' · ' + item.activity}</p>
             <h3 id={'title-' + index}>{item.title}</h3>
@@ -112,7 +115,11 @@ const filters = [
   .books { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 38px clamp(20px, 3vw, 42px); margin: 0; padding: 0; list-style: none; }
   .books li { line-height: 1.4; }
   .book { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0; border: none; background: none; border-radius: 6px; }
-  .cover { width: 84%; display: block; }
+  /* Keep the lower edges aligned even when print editions have different proportions. */
+  .cover { position: relative; width: 90%; aspect-ratio: .71; display: grid; place-items: center; }
+  .cover :global(img) { position: absolute; inset: auto 0 0; margin-inline: auto; }
+  .detail-jacket { margin: 0; }
+  .detail-jacket figcaption { margin-top: 10px; text-align: center; font-size: .75rem; color: var(--muted); }
   .caption { margin-top: 16px; }
   .caption strong { display: block; text-wrap: balance; font-size: 1rem; letter-spacing: -.015em; }
   .caption > span, .genre { display: block; font-size: .875rem; color: var(--muted); }
@@ -173,7 +180,8 @@ const filters = [
       .arrow, .cover { grid-row: 1 / 3; }
     }
     .book-details { grid-template-columns: minmax(0, 1fr); padding: 28px 24px; gap: 20px; }
-    .detail-jacket { width: 110px; justify-self: center; }
+    .detail-jacket { width: 120px; justify-self: center; }
+    .detail-jacket figcaption { font-size: .6875rem; }
   }
   @media (max-width: 389px) {
     .filters label { padding: 0 9px; }

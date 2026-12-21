@@ -1,138 +1,18 @@
 ---
-// Original shelf bindings. The containing link or button supplies the accessible title.
-interface Props { title: string; author: string }
-const { title, author } = Astro.props;
+import type { BookCover } from '../data/book-covers';
 
-// Each emblem is engraved in a 100 × 100 square. Use paths rather than shared
-// SVG definition IDs so the same book can appear on the shelf and in a popover.
-const circle = (x: number, y: number, r: number) =>
-  `M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
-const star = (x: number, y: number, r: number) =>
-  `M${x} ${y-r}l${r/4} ${3*r/4} ${3*r/4} ${r/4} ${-3*r/4} ${r/4} ${-r/4} ${3*r/4} ${-r/4} ${-3*r/4} ${-3*r/4} ${-r/4} ${3*r/4} ${-r/4}Z`;
-function rays(x: number, y: number, inner: number, outer: number, half = false) {
-  const point = (angle: number, radius: number) =>
-    `${(x + Math.cos(angle) * radius).toFixed(1)} ${(y - Math.sin(angle) * radius).toFixed(1)}`;
-  return Array.from({ length: half ? 15 : 32 }, (_, i) => {
-    const angle = (i + 1) * Math.PI / 16;
-    return `M${point(angle, inner)}L${point(angle, outer - (i % 2 ? 0 : 7))}`;
-  }).join('');
-}
-
-const gold = '#f4ce84';
-const silver = '#d8edf0';
-const binding = (name: string, size: number, cloth: string, foil: string, engraving: string, solid = '') =>
-  ({ lines: name.split('|'), size, cloth, foil, engraving, solid });
-const bindings = [
-  binding('The Way|of Kings', 33, '#204564', gold,
-    'M4 84L29 42L37 52L53 19L73 57L80 47L97 84ZM17 84L29 54L33 59M21 84L53 19L47 48L56 45L52 64L60 59L68 84M76 84L67 69L80 47M12 91H88M34 97H66M8 39H19M70 28H93M74 34H86',
-    star(26, 21, 13) + star(79, 11, 5)),
-  binding('Morning|Star', 32, '#852d41', '#ffda8a',
-    rays(50, 67, 24, 45, true) + 'M4 67H96M13 74H37M63 74H87M27 81H44M56 81H73M38 88H62M17 61Q50 28 83 61M9 55Q50 12 91 55',
-    'M30 67A20 20 0 0 1 70 67Z' + star(50, 11, 8) + star(50, 76, 5)),
-  binding('Man’s Search|for Meaning', 23, '#2e5547', '#ffdfa8',
-    'M14 62A38 38 0 1 1 86 62M2 67L21 45L42 64L65 42L98 67M8 72C51 63 62 76 40 80S10 88 29 96M91 72C62 68 74 77 63 81S39 88 57 96M33 34H40M60 34H67M50 16V23',
-    star(50, 35, 10)),
-  binding('The 48 Laws|of Power', 24, '#922f29', gold,
-    'M10 33L23 75H77L90 33L67 53L50 19L33 53ZM17 43L26 66H74L83 43M23 81H77M19 87H81M50 34L42 49L50 59L58 49Z',
-    circle(8, 26, 4) + circle(92, 26, 4) + star(50, 10, 6) + circle(30, 59, 3) + circle(70, 59, 3)),
-  binding('Mastery', 35, '#233758', gold,
-    circle(50, 50, 40) + circle(50, 50, 33) + circle(50, 50, 7) +
-    'M50 2L60 40L98 50L60 60L50 98L40 60L2 50L40 40ZM40 40L19 19L36 29M60 60L81 81L64 71M60 40L81 19L71 36M40 60L19 81L29 64',
-    'M50 2L60 40L50 33ZM98 50L60 60L67 50ZM50 98L40 60L50 67ZM2 50L40 40L33 50Z'),
-  binding('The Art of|Seduction', 28, '#6c2747', '#fac6b0',
-    'M50 98Q41 78 52 55M47 87Q13 87 10 63Q44 62 47 87L22 71M48 77Q50 49 90 58Q76 83 48 77L77 63M50 55Q24 53 23 21Q57 18 65 50M50 55Q83 48 77 15Q59 15 48 27M30 20Q38 0 63 10L68 16M35 21Q51 9 58 16L49 22Q44 16 51 17M33 28Q38 46 52 47M58 36L70 23',
-    star(12, 15, 6) + star(90, 40, 5)),
-  binding('The Law of|the Sublime', 25, '#28595c', '#ffe0a1',
-    'M16 87V44A34 34 0 1 1 84 44V87M23 87V44A27 27 0 1 1 77 44V87M8 87H92M16 95H84M23 76L41 56L54 73L62 66L77 78M23 82L41 56L37 77M55 66L70 52L77 57',
-    star(50, 38, 13) + star(33, 44, 4) + star(66, 33, 4)),
-  binding('The Power|of Now', 28, '#1e6375', '#c8f5f0',
-    circle(50, 37, 21) + circle(50, 37, 28) +
-    'M18 60Q4 58 4 67C4 86 96 86 96 67Q96 58 82 60M29 66C-1 74 99 74 71 66M12 81Q50 99 88 81M35 92Q50 96 65 92',
-    star(50, 37, 15)),
-  binding('The Dungeon|Anarchist’s|Cookbook', 22, '#563568', '#f7c997',
-    'M18 42H82V50H18ZM25 50C10 79 28 87 50 87S90 79 75 50M28 90H72M17 96H83M72 42L87 13L80 10L64 42M34 77Q25 71 30 59' +
-    circle(51, 26, 7) + circle(32, 16, 4) + circle(44, 8, 2), star(54, 65, 11)),
-  binding('The Gate of|the Feral Gods', 21, '#3d4950', '#ffc47b',
-    'M19 85V48Q20 25 50 4Q80 25 81 48V85M27 85V48Q27 31 50 15Q73 31 73 48V85M27 53H73M36 53V83M45 53V83M55 53V83M64 53V83M11 86H89M5 94H95M10 38V75M90 38V75',
-    star(50, 36, 11) + star(10, 30, 5) + star(90, 30, 5)),
-  binding('Eragon', 37, '#21487c', silver,
-    'M14 87Q59 84 57 58L36 64L18 53L37 38L44 26L78 11L64 29L84 26L72 39L91 41L78 52L91 58L75 64Q70 92 30 95M27 56L46 47L53 48M60 40Q82 61 54 79M42 28L31 12L58 22',
-    'M42 38L56 31L47 40ZM25 51L34 47L31 52Z' + star(13, 26, 6)),
-  binding('The Hitchhiker’s|Guide to the|Galaxy', 19, '#353764', '#bce9f4',
-    circle(50, 50, 30) +
-    'M19 52C-24 90 102 44 95 25Q94 20 74 27M24 69C-23 84 23 54 69 40M32 32Q46 22 57 28M22 47Q52 26 78 39M39 74Q59 71 69 60',
-    star(17, 19, 9) + star(74, 86, 8) + circle(88, 60, 3) + circle(36, 91, 2)),
-  binding('Twilight', 34, '#3b2a4c', '#ead7f5',
-    'M4 85Q50 71 96 85M13 91Q50 82 87 91M27 80V42M16 59L27 47L38 59M10 72L27 53L44 72M72 78V55M62 72L72 60L82 72M31 31A12 12 0 0 1 45 18',
-    'M66 5A27 27 0 1 0 90 40A25 25 0 0 1 66 5Z' + star(78, 21, 7) + star(14, 18, 5) + star(51, 65, 4)),
-  binding('Red|Rising', 35, '#742020', '#ffc48c',
-    'M50 12L77 70L50 55L23 70ZM50 23V55M13 52L5 81L44 67M87 52L95 81L56 67M29 93L50 80L71 93M37 71L50 64L63 71',
-    'M50 23L68 59L50 48Z' + star(21, 28, 7) + star(76, 13, 5)),
-  binding('Golden|Son', 35, '#875122', '#ffe69c',
-    rays(50, 46, 18, 36) + circle(50, 46, 13) + 'M4 67L50 84L96 67M17 80L50 92L83 80',
-    star(50, 46, 10)),
-  binding('The Secret', 29, '#703a29', gold,
-    circle(50, 50, 43) + circle(50, 50, 37) + 'M24 50H33M67 50H76M45 76H55',
-    'M45 45A10 10 0 1 1 55 45L62 68H38Z' + star(50, 8, 5) + star(50, 92, 5)),
-  binding('Breaking the|Habit of Being|Yourself', 21, '#244858', '#badada',
-    'M29 93Q34 80 24 67C-3 32 34 1 63 14Q79 20 77 37L89 53L79 56L81 62L77 66L79 71L73 75L72 80L55 82L56 93M27 46L47 56L66 42L54 30L36 25L27 46L54 30L47 56',
-    circle(27,46,4) + circle(47,56,4) + circle(66,42,4) + circle(36,25,4) + star(54,30,8)),
-  binding('The Name|of the Wind', 25, '#204b3e', '#e0dda3',
-    'M4 40H63C97 40 92 8 74 8S53 32 70 32Q79 32 79 23M18 49H85M6 58H57C98 58 91 92 73 92S54 67 70 67Q79 67 79 77M13 31H37C55 31 51 11 38 15Q32 16 34 22M30 67H42M15 76H37',
-    star(16, 14, 6) + star(37, 88, 5)),
-  binding('The Last|Wish', 33, '#48576c', silver,
-    circle(50, 50, 36) + 'M17 17L21 34L68 81L76 73L29 26ZM83 17L79 34L60 53M72 35L45 62M39 56L24 73L32 81L48 66M15 67L39 91M61 91L85 67M9 95L24 80M91 95L76 80',
-    star(50, 18, 10) + star(50, 83, 5)),
-  binding('Dune|Messiah', 32, '#984323', '#ffdea1',
-    'M3 69Q42 32 96 69M36 53Q52 55 67 72M6 78Q48 60 95 83M14 85Q53 69 87 89M30 91Q50 84 69 94M9 58L23 51M79 54L95 63' +
-    circle(37, 29, 17), circle(71, 17, 10) + star(67, 39, 5)),
-];
-const design = bindings.find(item => item.lines.join(' ') === title)
-  ?? binding(title, 26, '#264e43', gold, circle(50,50,35), star(50,50,20));
-const { lines, size, cloth, foil, engraving, solid } = design;
+interface Props { cover?: BookCover }
+const { cover } = Astro.props;
 ---
-<span class="book-jacket" aria-hidden="true">
-  <svg viewBox="0 0 200 300" focusable="false" aria-hidden="true" fill={foil}>
-    <rect width="200" height="300" fill={cloth} />
-    <g stroke={foil} fill="none">
-      <path opacity=".8" d="M24 12H188V288H24Z" />
-      <path d="M24 24Q36 24 36 12M176 12Q176 24 188 24M24 276Q36 276 36 288M176 288Q176 276 188 276M57 30H96M116 30H155M75 244H137" />
-    </g>
-    <path d="M106 24L111 30L106 36L101 30Z" />
-    <g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">
-      {lines.map((line, i) => (
-        <text x="106" y={82 + (i - (lines.length - 1) / 2 + .32) * size}
-          fill="#fff5d9" font-size={size} letter-spacing="-.5"
-          textLength={line.length * size > 320 ? 148 : undefined} lengthAdjust="spacingAndGlyphs">{line}</text>
-      ))}
-      <text x="106" y="268" fill="#fff5d9" font-size="14" letter-spacing=".2">{author}</text>
-    </g>
-    <g transform="translate(56 130)">
-      <path d={engraving} fill="none" stroke={foil} stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" />
-      {solid && <path d={solid} />}
-    </g>
-  </svg>
-</span>
+{/* The adjacent title and author already identify the book. */}
+{cover ? (
+  <img src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" />
+) : <span class="unavailable">Cover unavailable</span>}
 <style>
-  .book-jacket {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    border-radius: 5% 2.5% 2.5% 5% / 3% 1.5% 1.5% 3%;
-    overflow: hidden;
+  img {
+    display: block; max-width: 100%; max-height: 100%; width: auto; height: auto;
+    border-radius: 3px;
     box-shadow: 0 1px 2px #17160d4d, 1px 5px 10px -4px #17160d59;
   }
-  .book-jacket svg { display: block; width: 100%; height: 100%; }
-  .book-jacket::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(90deg, #0004, #fff1 2.5%, #0001 5.5%, #0005 7.5%, #fff2 9%, transparent 12%, transparent 97%, #0002),
-      linear-gradient(135deg, #fff1, transparent 45%, #0002),
-      repeating-linear-gradient(0deg, #fff1 0 .6px, transparent .6px 2px),
-      repeating-linear-gradient(90deg, #0001 0 .6px, transparent .6px 2px);
-    box-shadow: inset 0 1px 1px #fff3, inset 0 -1px 2px #0003;
-  }
+  .unavailable { align-self: center; color: var(--muted); font-size: .875rem; }
 </style>

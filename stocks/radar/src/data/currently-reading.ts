@@ -1,3 +1,5 @@
+import { bookCovers, type BookCover } from './book-covers';
+
 type ReadingBook = {
   title: string;
   author: string;
@@ -6,7 +8,8 @@ type ReadingBook = {
   note: string;
   tag?: string;
   officialUrl: string;
-  cover?: { src: string; width: number; height: number; credit: string };
+  cover?: BookCover;
+  coverCredit?: string;
 };
 
 export const currentlyReading: readonly ReadingBook[] = [
@@ -18,13 +21,8 @@ export const currentlyReading: readonly ReadingBook[] = [
     note: "You picked this one in my fantasy book poll, so it's my current read.",
     tag: 'Audience pick',
     officialUrl: 'https://www.brandonsanderson.com/pages/wok',
-    // Tor Books hardcover, ISBN 9780765326355; publisher-sourced editorial thumbnail.
-    cover: {
-      src: '/images/books/the-way-of-kings.webp',
-      width: 320,
-      height: 483,
-      credit: 'Cover art by Michael Whelan',
-    },
+    cover: bookCovers['The Way of Kings'],
+    coverCredit: 'Cover art by Michael Whelan',
   },
   {
     title: 'Morning Star',
@@ -33,6 +31,8 @@ export const currentlyReading: readonly ReadingBook[] = [
     category: 'Science fiction',
     note: "I'm listening to the third book in the Red Rising series.",
     tag: 'Audiobook',
+    cover: bookCovers['Morning Star'],
+    coverCredit: 'Del Rey paperback cover',
     officialUrl: 'https://www.penguinrandomhouse.com/books/221584/morning-star-by-pierce-brown/paperback/',
   },
 ];

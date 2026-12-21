@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test.use({ javaScriptEnabled: false, reducedMotion: 'reduce' });
@@ -29,6 +29,42 @@ test('follow the homepage to the current read, audiobook and earlier journal ent
   await page.keyboard.press('Enter');
   await expect(entries.first()).not.toHaveAttribute('open');
   await expect(entries.last().locator('a[href="https://youtube.com/shorts/5s5W5D6s1lI"]')).toBeVisible();
+});
+
+test('each title uses one local cover across the shelf, book details and current selections', async ({ page }) => {
+  await page.goto('/reading');
+  const covers = new Map<string, string>();
+  const books = page.locator('#bookshelf button[aria-haspopup="dialog"]');
+  await expect(books).toHaveCount(20);
+
+  async function coverSource(container: Locator) {
+    const image = container.locator('img:visible');
+    await expect(image).toBeVisible();
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate((img: HTMLImageElement) => img.decode());
+    const src = await image.getAttribute('src') ?? '';
+    expect(src).toMatch(/^\/images\/books\/[\w-]+\.webp$/);
+    return src;
+  }
+
+  for (const book of await books.all()) {
+    const title = await book.locator('strong').innerText();
+    const src = await coverSource(book);
+    covers.set(title, src);
+    await book.click();
+    const dialog = page.getByRole('dialog', { name: title, exact: true });
+    expect(await coverSource(dialog), title).toBe(src);
+    await expect(dialog.locator('figcaption')).toHaveText(/^ISBN 97[89]\d{10}$/);
+    await page.keyboard.press('Escape');
+  }
+  expect(new Set(covers.values()).size).toBe(20);
+
+  const current = page.getByRole('region', { name: 'Current books' });
+  for (const mode of ['Reading', 'Listening']) {
+    await current.locator('label').filter({ hasText: mode }).click();
+    const title = await current.getByRole('heading').innerText();
+    expect(await coverSource(current), title).toBe(covers.get(title));
+  }
 });
 
 test('keyboard readers can change the shelf layout, open a book and dismiss it with Escape', async ({ page }) => {

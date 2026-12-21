@@ -16,7 +16,7 @@ const goodreads = channels.find(({ id }) => id === 'goodreads')!;
           {book.cover && (
             <figure class="reading-cover">
               <img src={book.cover.src} width={book.cover.width} height={book.cover.height} alt={`Cover of ${book.title}`} loading="lazy" decoding="async" />
-              <figcaption>{book.cover.credit}</figcaption>
+              {book.coverCredit && <figcaption>{book.coverCredit}</figcaption>}
             </figure>
           )}
           <div class="reading-copy">

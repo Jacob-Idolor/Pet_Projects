@@ -1,3 +1,4 @@
+import { bookCovers } from './book-covers';
 import { currentlyReading } from './currently-reading';
 import { books } from './references';
 import { featuredReadingUpdate, featuredBookVote, publishedVideos } from './videos.mjs';
@@ -56,6 +57,7 @@ export const shelf = [...new Set([...frontRow, ...byTitle.keys()])].map(title =>
   if (!current && !reference) throw new Error('Missing shelf reference for ' + title);
   return {
     title,
+    cover: bookCovers[title],
     author: current?.author ?? reference!.author,
     category: current?.category ?? reference!.category,
     context: current?.note ?? reference!.context,

@@ -14,6 +14,9 @@ for (const width of [320, 390, 1440]) {
     const audiobook = shelf.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Morning Star', exact: true }) });
     await expect(audiobook).toContainText('Listening');
     await expect(audiobook).toContainText('Pierce Brown');
+    const audioCover = audiobook.getByRole('img', { name: 'Cover of Morning Star' });
+    await expect(audioCover).toHaveAttribute('src', '/images/books/morning-star.webp');
+    await expect(audiobook).toContainText('Del Rey paperback cover');
     await expect(shelf).toContainText('Audience pick');
     await expect(shelf.getByRole('link', { name: /More books on Goodreads/ })).toHaveAttribute('href', 'https://www.goodreads.com/user/show/109460896-jacob');
     await expect(shelf.getByRole('link', { name: /About the book The Way of Kings/ })).toHaveAttribute('href', 'https://www.brandonsanderson.com/pages/wok');
